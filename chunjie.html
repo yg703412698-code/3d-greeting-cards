@@ -1,0 +1,4128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#120305" />
+    <meta
+      name="description"
+      content="点亮一盏由万千金砂汇聚的 3D 祈福琉璃宫灯，祝你 2027 丁未新春快乐、阖家安康、万事胜意。"
+    />
+    <title>🏮 2027 新春祈福宫灯 · 丁未新岁拜年贺卡</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='lg' cx='50%25' cy='46%25' r='52%25'%3E%3Cstop offset='0%25' stop-color='%23ffd873'/%3E%3Cstop offset='48%25' stop-color='%23e82633'/%3E%3Cstop offset='100%25' stop-color='%2354060d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23160407'/%3E%3Crect x='24' y='8' width='16' height='5' rx='2.5' fill='%23ffd15c'/%3E%3Cellipse cx='32' cy='31' rx='19' ry='18' fill='url(%23lg)' stroke='%23ffd15c' stroke-width='2.2'/%3E%3Cpath d='M32 13 C23 19 23 43 32 49 M32 13 C41 19 41 43 32 49' fill='none' stroke='%23ffd15c' stroke-width='1.5' opacity='0.8'/%3E%3Crect x='25' y='48' width='14' height='4.5' rx='2' fill='%23ffd15c'/%3E%3Cpath d='M32 52.5 L32 60 M29 53 L28 59 M35 53 L36 59' stroke='%23ffaa44' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --accent: #ff4754;
+        --accent-soft: #ffd15c;
+        --accent-glow: rgba(255, 102, 51, 0.42);
+        --gold-glow: rgba(255, 209, 92, 0.42);
+        --glass-bg: rgba(34, 7, 12, 0.54);
+        --glass-bg-strong: rgba(26, 6, 10, 0.88);
+        --glass-border: rgba(255, 212, 128, 0.28);
+        --text-primary: #fff8ee;
+        --text-secondary: rgba(255, 236, 214, 0.82);
+        --text-muted: rgba(242, 206, 178, 0.58);
+        --btn-grad-start: #ffe7a8;
+        --btn-grad-mid: #ffd15c;
+        --btn-grad-end: #ff8c42;
+        --font-display: 'STKaiti', 'Kaiti SC', 'Songti SC', 'Noto Serif SC', 'Georgia', serif;
+        --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background: #120305;
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+      }
+
+      #canvas-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+        z-index: 1;
+      }
+
+      #canvas-container:active {
+        cursor: grabbing;
+      }
+
+      #canvas-container canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* =========================================
+         Opening Ceremony Overlay
+      ========================================= */
+      .intro-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(
+          circle at 50% 45%,
+          rgba(78, 12, 18, 0.28) 0%,
+          rgba(22, 4, 7, 0.72) 70%,
+          rgba(12, 2, 4, 0.9) 100%
+        );
+        cursor: pointer;
+        transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.85s ease;
+      }
+
+      .intro-overlay.is-leaving {
+        opacity: 0;
+        transform: scale(1.04);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .intro-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: 368px;
+      }
+
+      .intro-emblem {
+        position: relative;
+        width: 118px;
+        height: 118px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 26px;
+      }
+
+      .emblem-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 214, 124, 0.34);
+      }
+
+      .emblem-ring-outer {
+        inset: 0;
+        animation: pulseRing 3.2s ease-in-out infinite;
+        box-shadow: 0 0 30px var(--accent-glow), inset 0 0 24px var(--gold-glow);
+      }
+
+      .emblem-ring-inner {
+        inset: 13px;
+        border-style: dashed;
+        border-color: rgba(255, 214, 124, 0.5);
+        animation: spinSlow 22s linear infinite;
+      }
+
+      .emblem-diamond {
+        position: relative;
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        transform: rotate(45deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          circle at 38% 35%,
+          rgba(255, 92, 74, 0.88) 0%,
+          rgba(166, 18, 28, 0.92) 72%,
+          rgba(98, 8, 16, 0.95) 100%
+        );
+        border: 1.5px solid rgba(255, 218, 126, 0.82);
+        box-shadow: 0 0 28px var(--accent-glow), 0 0 14px var(--gold-glow),
+          inset 0 0 12px rgba(255, 218, 126, 0.32);
+        animation: floatGentle 2.8s ease-in-out infinite;
+      }
+
+      .emblem-fu {
+        transform: rotate(-45deg);
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff3c7;
+        text-shadow: 0 0 14px rgba(255, 214, 102, 0.85);
+      }
+
+      .intro-eyebrow {
+        margin: 0 0 10px;
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        color: var(--accent-soft);
+        opacity: 0.9;
+      }
+
+      .intro-recipient {
+        margin: 0 0 12px;
+        font-size: clamp(24px, 6.2vw, 32px);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        line-height: 1.35;
+        text-shadow: 0 0 24px var(--accent-glow);
+        word-break: break-word;
+      }
+
+      .intro-to-label {
+        font-family: 'Georgia', serif;
+        font-style: italic;
+        font-weight: 400;
+        color: var(--accent-soft);
+        margin-right: 4px;
+      }
+
+      .intro-subtext {
+        margin: 0 0 30px;
+        font-size: 14px;
+        line-height: 1.68;
+        color: var(--text-secondary);
+      }
+
+      .intro-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        color: #fff7e6;
+        background: linear-gradient(135deg, rgba(212, 34, 44, 0.42), rgba(255, 168, 56, 0.26));
+        border: 1px solid rgba(255, 216, 128, 0.56);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), 0 0 26px var(--accent-glow);
+        animation: ctaBreath 2.4s ease-in-out infinite;
+      }
+
+      .cta-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        box-shadow: 0 0 12px var(--accent-soft);
+      }
+
+      /* =========================================
+         Top HUD
+      ========================================= */
+      .hud-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 15;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: start;
+        gap: 8px;
+        padding: calc(14px + env(safe-area-inset-top)) 16px 8px;
+        pointer-events: none;
+        transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .hud-top.is-hidden {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+
+      .holiday-headline {
+        text-align: center;
+        padding-top: 2px;
+      }
+
+      .headline-main {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(26px, 6.2vw, 38px);
+        letter-spacing: 0.16em;
+        line-height: 1.15;
+        padding-left: 0.16em;
+        background: linear-gradient(180deg, #fffaf0 0%, var(--accent-soft) 52%, var(--accent) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 16px var(--accent-glow));
+        white-space: nowrap;
+      }
+
+      .headline-sub {
+        margin: 5px 0 0;
+        font-size: clamp(10px, 2.6vw, 12px);
+        letter-spacing: 0.24em;
+        padding-left: 0.24em;
+        color: rgba(255, 236, 204, 0.85);
+        text-shadow: 0 0 12px rgba(0, 0, 0, 0.65);
+        white-space: nowrap;
+      }
+
+      .hud-actions {
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: auto;
+      }
+
+      .glass-icon-btn,
+      .glass-pill-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        border-radius: 999px;
+        border: 1px solid var(--glass-border);
+        background: var(--glass-bg);
+        color: var(--text-primary);
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
+      }
+
+      .glass-icon-btn {
+        width: 40px;
+        padding: 0;
+      }
+
+      .glass-pill-btn {
+        gap: 5px;
+        padding: 0 14px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .glass-icon-btn:hover,
+      .glass-pill-btn:hover {
+        border-color: rgba(255, 218, 134, 0.56);
+        background: rgba(66, 16, 22, 0.68);
+      }
+
+      .glass-icon-btn:active,
+      .glass-pill-btn:active {
+        transform: scale(0.95);
+      }
+
+      /* Audio animated bars */
+      .audio-bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 14px;
+      }
+
+      .audio-bars i {
+        display: block;
+        width: 2.5px;
+        border-radius: 2px;
+        background: var(--accent-soft);
+        animation: audioBar 0.9s ease-in-out infinite alternate;
+      }
+
+      .audio-bars i:nth-child(1) {
+        height: 7px;
+        animation-delay: 0s;
+      }
+
+      .audio-bars i:nth-child(2) {
+        height: 14px;
+        animation-delay: 0.25s;
+      }
+
+      .audio-bars i:nth-child(3) {
+        height: 10px;
+        animation-delay: 0.45s;
+      }
+
+      .audio-muted-icon {
+        display: none;
+        color: var(--text-secondary);
+      }
+
+      .glass-icon-btn.is-muted .audio-bars {
+        display: none;
+      }
+
+      .glass-icon-btn.is-muted .audio-muted-icon {
+        display: block;
+      }
+
+      @media (max-width: 560px) {
+        .hud-top {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          padding-top: calc(10px + env(safe-area-inset-top));
+        }
+
+        .hud-spacer {
+          display: none;
+        }
+
+        .hud-actions {
+          position: fixed;
+          top: calc(10px + env(safe-area-inset-top));
+          right: 12px;
+        }
+
+        .holiday-headline {
+          margin-top: 44px;
+        }
+
+        .glass-pill-btn {
+          padding: 0 12px;
+          font-size: 12px;
+        }
+      }
+
+      /* =========================================
+         Bottom Frosted-Glass Greeting Card
+      ========================================= */
+      .blessing-wrapper {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 16;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 14px calc(14px + env(safe-area-inset-bottom));
+        pointer-events: none;
+        transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .blessing-wrapper.is-hidden {
+        opacity: 0;
+        transform: translateY(34px);
+      }
+
+      .card-toggle-pill {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 34px;
+        padding: 6px 16px;
+        margin-bottom: 8px;
+        border-radius: 999px;
+        border: 1px solid var(--glass-border);
+        background: var(--glass-bg);
+        color: var(--text-secondary);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .card-toggle-pill:hover {
+        color: var(--text-primary);
+        border-color: rgba(255, 218, 134, 0.52);
+      }
+
+      .toggle-chevron {
+        display: inline-block;
+        font-size: 14px;
+        line-height: 1;
+        transition: transform 0.35s ease;
+      }
+
+      .blessing-wrapper.is-collapsed .toggle-chevron {
+        transform: rotate(180deg);
+      }
+
+      .blessing-wrapper.is-collapsed .card-toggle-pill {
+        margin-bottom: 2px;
+        color: var(--text-primary);
+        background: linear-gradient(135deg, rgba(212, 34, 44, 0.34), rgba(255, 178, 66, 0.24));
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), 0 0 20px var(--accent-glow);
+      }
+
+      .blessing-card {
+        pointer-events: auto;
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        padding: 16px 20px 14px;
+        border-radius: 22px;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(16px) saturate(150%);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48),
+          inset 0 1px 0 rgba(255, 224, 152, 0.22),
+          0 0 28px rgba(180, 24, 34, 0.16);
+        transform-origin: bottom center;
+        transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.35s ease,
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          padding 0.45s ease,
+          border-width 0.35s ease;
+        max-height: 36vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .blessing-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 22px;
+        right: 22px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 214, 118, 0.55) 50%,
+          transparent 100%
+        );
+        pointer-events: none;
+      }
+
+      .blessing-wrapper.is-collapsed .blessing-card {
+        max-height: 0;
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+        padding-top: 0;
+        padding-bottom: 0;
+        border-width: 0;
+        pointer-events: none;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        margin-bottom: 8px;
+        flex-shrink: 0;
+      }
+
+      .card-to-prefix {
+        font-family: 'Georgia', serif;
+        font-style: italic;
+        font-size: 16px;
+        color: var(--accent-soft);
+      }
+
+      .card-to-name {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--text-primary);
+        text-shadow: 0 0 12px var(--accent-glow);
+      }
+
+      .card-seal {
+        margin-left: auto;
+        font-family: var(--font-display);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        padding: 2px 8px;
+        border-radius: 999px;
+        color: var(--accent-soft);
+        border: 1px solid rgba(255, 214, 124, 0.34);
+        background: rgba(255, 209, 92, 0.08);
+      }
+
+      .card-msg {
+        overflow-y: auto;
+        max-height: 19vh;
+        padding-right: 4px;
+        font-size: 14px;
+        line-height: 1.78;
+        color: rgba(255, 246, 234, 0.94);
+        letter-spacing: 0.03em;
+        user-select: text;
+      }
+
+      .card-msg::-webkit-scrollbar {
+        width: 3px;
+      }
+
+      .card-msg::-webkit-scrollbar-thumb {
+        background: rgba(255, 214, 134, 0.32);
+        border-radius: 3px;
+      }
+
+      .msg-line {
+        margin: 0 0 3px;
+        opacity: 0;
+        transform: translateY(8px);
+        animation: lineFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .msg-line:last-child {
+        margin-bottom: 0;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 214, 134, 0.16);
+        flex-shrink: 0;
+      }
+
+      .card-hint {
+        font-size: 11px;
+        color: var(--text-muted);
+        letter-spacing: 0.04em;
+        transition: opacity 0.6s ease;
+      }
+
+      .card-hint.is-faded {
+        opacity: 0.35;
+      }
+
+      .card-from-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        color: var(--accent-soft);
+        letter-spacing: 0.06em;
+        margin-left: auto;
+      }
+
+      .card-from-dash {
+        opacity: 0.7;
+      }
+
+      /* =========================================
+         Creator Modal (制作同款)
+      ========================================= */
+      .creator-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.32s ease, visibility 0.32s ease;
+      }
+
+      .creator-modal.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 2, 4, 0.68);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .modal-sheet {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 480px;
+        max-height: 88dvh;
+        overflow-y: auto;
+        padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+        border-radius: 26px 26px 0 0;
+        background: var(--glass-bg-strong);
+        border: 1px solid var(--glass-border);
+        border-bottom: none;
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.6);
+        transform: translateY(28px);
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .creator-modal.is-open .modal-sheet {
+        transform: translateY(0);
+      }
+
+      @media (min-width: 640px) {
+        .creator-modal {
+          align-items: center;
+          padding: 24px;
+        }
+
+        .modal-sheet {
+          border-radius: 24px;
+          border-bottom: 1px solid var(--glass-border);
+          padding-bottom: 22px;
+        }
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .modal-subtitle {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .modal-close-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 224, 172, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-secondary);
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .modal-close-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+      }
+
+      .creator-form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .form-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        letter-spacing: 0.04em;
+      }
+
+      .theme-picker,
+      .segmented-picker {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .theme-chip,
+      .segment-chip {
+        min-height: 40px;
+        padding: 6px 8px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 224, 172, 0.16);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.22s ease;
+      }
+
+      .theme-chip.is-active,
+      .segment-chip.is-active {
+        color: #fff9ee;
+        border-color: var(--accent-soft);
+        background: rgba(255, 198, 92, 0.16);
+        box-shadow: 0 0 16px var(--accent-glow);
+      }
+
+      .theme-swatch {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        box-shadow: 0 0 8px rgba(255, 220, 150, 0.45);
+      }
+
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 224, 172, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-primary);
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        user-select: text;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 92px;
+        line-height: 1.65;
+      }
+
+      .form-input:focus,
+      .form-textarea:focus {
+        border-color: var(--accent-soft);
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .template-btn {
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 214, 124, 0.38);
+        background: rgba(255, 214, 124, 0.11);
+        color: var(--accent-soft);
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+
+      .template-btn:hover {
+        background: rgba(255, 214, 124, 0.22);
+      }
+
+      .template-btn:active {
+        transform: scale(0.96);
+      }
+
+      .share-link-box {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255, 214, 124, 0.09);
+        border: 1px solid rgba(255, 214, 124, 0.32);
+      }
+
+      .share-link-box.is-hidden {
+        display: none;
+      }
+
+      .share-link-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 11px;
+        color: var(--accent-soft);
+      }
+
+      .share-link-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .share-link-input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 224, 172, 0.2);
+        background: rgba(0, 0, 0, 0.3);
+        color: var(--text-primary);
+        font-size: 12px;
+        user-select: all;
+        outline: none;
+      }
+
+      .share-mini-btn {
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 214, 124, 0.44);
+        background: rgba(255, 214, 124, 0.18);
+        color: #fff6dc;
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .modal-actions {
+        display: grid;
+        grid-template-columns: 1fr 1.45fr;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      .btn-secondary,
+      .btn-primary {
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: transform 0.16s ease, filter 0.2s ease, background 0.2s ease;
+      }
+
+      .btn-secondary {
+        border: 1px solid rgba(255, 224, 172, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text-primary);
+      }
+
+      .btn-primary {
+        border: none;
+        color: #2b0709;
+        font-weight: 600;
+        background: linear-gradient(
+          135deg,
+          var(--btn-grad-start) 0%,
+          var(--btn-grad-mid) 52%,
+          var(--btn-grad-end) 100%
+        );
+        box-shadow: 0 8px 24px var(--accent-glow);
+      }
+
+      .btn-secondary:active,
+      .btn-primary:active {
+        transform: scale(0.97);
+      }
+
+      /* =========================================
+         Toast
+      ========================================= */
+      .toast {
+        position: fixed;
+        top: calc(64px + env(safe-area-inset-top));
+        left: 50%;
+        z-index: 80;
+        transform: translate(-50%, -14px);
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(34, 8, 12, 0.92);
+        border: 1px solid rgba(255, 214, 124, 0.42);
+        color: #fff8ee;
+        font-size: 13px;
+        letter-spacing: 0.03em;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        white-space: nowrap;
+        max-width: calc(100vw - 32px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: opacity 0.28s ease, transform 0.28s ease;
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      /* =========================================
+         Animations
+      ========================================= */
+      @keyframes pulseRing {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.72;
+        }
+        50% {
+          transform: scale(1.09);
+          opacity: 1;
+        }
+      }
+
+      @keyframes spinSlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes floatGentle {
+        0%,
+        100% {
+          transform: rotate(45deg) translate(0, 0);
+        }
+        50% {
+          transform: rotate(45deg) translate(-3px, -3px);
+        }
+      }
+
+      @keyframes ctaBreath {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), 0 0 22px var(--accent-glow);
+        }
+        50% {
+          transform: scale(1.03);
+          box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48), 0 0 34px var(--accent-glow);
+        }
+      }
+
+      @keyframes audioBar {
+        0% {
+          transform: scaleY(0.45);
+        }
+        100% {
+          transform: scaleY(1);
+        }
+      }
+
+      @keyframes lineFadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Fullscreen 3D WebGL Canvas -->
+    <div id="canvas-container" aria-hidden="true"></div>
+
+    <!-- Opening Ceremony Overlay -->
+    <section
+      id="intro-overlay"
+      class="intro-overlay"
+      role="button"
+      tabindex="0"
+      aria-label="轻触点亮2027新春祈福宫灯"
+    >
+      <div class="intro-content">
+        <div class="intro-emblem" aria-hidden="true">
+          <div class="emblem-ring emblem-ring-outer"></div>
+          <div class="emblem-ring emblem-ring-inner"></div>
+          <div class="emblem-diamond">
+            <span class="emblem-fu">福</span>
+          </div>
+        </div>
+
+        <p class="intro-eyebrow">LUNAR NEW YEAR · 2027 新春特辑</p>
+        <h1 class="intro-recipient">
+          <span class="intro-to-label">To ·</span>
+          <span id="intro-to">阖家安康的你</span>
+        </h1>
+        <p class="intro-subtext">有一盏由万千金砂汇聚的祈福琉璃宫灯正等待为你点亮</p>
+
+        <div class="intro-cta">
+          <span class="cta-dot" aria-hidden="true"></span>
+          <span>轻触屏幕 · 点亮新春祈福宫灯</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top HUD: Holiday Headline & Controls -->
+    <header id="hud-top" class="hud-top is-hidden">
+      <div class="hud-spacer" aria-hidden="true"></div>
+
+      <div id="holiday-headline" class="holiday-headline">
+        <h2 id="headline-main" class="headline-main">新春快乐</h2>
+        <p id="headline-sub" class="headline-sub">恭贺新禧 · 2027 万事胜意</p>
+      </div>
+
+      <div class="hud-actions">
+        <button
+          id="btn-audio"
+          type="button"
+          class="glass-icon-btn"
+          aria-label="切换新春古筝背景音乐"
+          title="切换背景音乐"
+        >
+          <span class="audio-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <svg
+            class="audio-muted-icon"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button
+          id="btn-create"
+          type="button"
+          class="glass-pill-btn"
+          aria-label="制作同款新春祈福贺卡"
+        >
+          <span aria-hidden="true">✨</span>
+          <span>制作同款</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bottom Frosted-Glass Greeting Card -->
+    <section id="blessing-wrapper" class="blessing-wrapper is-hidden" aria-live="polite">
+      <button
+        id="btn-toggle-card"
+        type="button"
+        class="card-toggle-pill"
+        aria-expanded="true"
+      >
+        <span id="toggle-card-label">收起信笺</span>
+        <span class="toggle-chevron" aria-hidden="true">⌄</span>
+      </button>
+
+      <article id="blessing-card" class="blessing-card">
+        <div class="card-header">
+          <span class="card-to-prefix">To ·</span>
+          <span id="card-to" class="card-to-name">阖家安康的你</span>
+          <span class="card-seal" aria-hidden="true">丁未新春</span>
+        </div>
+
+        <div id="card-msg" class="card-msg"></div>
+
+        <div class="card-footer">
+          <span id="card-hint" class="card-hint">滑动赏灯 · 轻触夜空绽放牡丹烟花</span>
+          <div class="card-from-wrap">
+            <span class="card-from-dash" aria-hidden="true">—</span>
+            <span id="card-from" class="card-from-name">惦记你的朋友</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Creator Modal (制作同款) -->
+    <div
+      id="creator-modal"
+      class="creator-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="creator-title"
+      aria-hidden="true"
+    >
+      <div id="modal-backdrop" class="modal-backdrop"></div>
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <h3 id="creator-title" class="modal-title">🏮 定制你的专属新春拜年贺卡</h3>
+            <p class="modal-subtitle">选好国潮配色与吉语，一键生成专属链接拜年</p>
+          </div>
+          <button
+            id="btn-close-modal"
+            type="button"
+            class="modal-close-btn"
+            aria-label="关闭定制面板"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="creator-form" class="creator-form" novalidate>
+          <div class="form-group">
+            <label class="form-label">国潮宫灯配色</label>
+            <div id="theme-picker" class="theme-picker" role="radiogroup" aria-label="宫灯配色"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">新春吉语主标题</label>
+            <div id="title-mode-picker" class="segmented-picker" role="radiogroup" aria-label="新春主标题"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-to" class="form-label">收件人称呼</label>
+              <input
+                id="input-to"
+                type="text"
+                maxlength="24"
+                class="form-input"
+                placeholder="例如：亲爱的家人 / 阖家安康的你"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="input-from" class="form-label">你的署名</label>
+              <input
+                id="input-from"
+                type="text"
+                maxlength="24"
+                class="form-input"
+                placeholder="例如：惦记你的朋友"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-msg" class="form-label">新春拜年祝福</label>
+              <button id="btn-random-msg" type="button" class="template-btn">
+                🎲 换一句灵感文案
+              </button>
+            </div>
+            <textarea
+              id="input-msg"
+              rows="4"
+              maxlength="220"
+              class="form-textarea"
+              placeholder="写下 2027 丁未新春的诚挚祝福（支持换行）"
+            ></textarea>
+          </div>
+
+          <div id="share-link-box" class="share-link-box is-hidden">
+            <label for="share-link-input" class="share-link-label">
+              专属拜年链接已生成（可直接复制发送至微信）
+            </label>
+            <div class="share-link-row">
+              <input
+                id="share-link-input"
+                type="text"
+                class="share-link-input"
+                readonly
+                aria-label="已生成的专属分享链接"
+              />
+              <button id="btn-select-link" type="button" class="share-mini-btn">复制</button>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="btn-preview-card" type="button" class="btn-secondary">
+              预览开场效果
+            </button>
+            <button id="btn-copy-link" type="submit" class="btn-primary">
+              ✨ 生成并复制专属链接
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+      import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+      import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+      import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+      // =========================================
+      // 1. State, Palettes, Headlines & Base64URL Codec
+      // =========================================
+      const DEFAULT_STATE = {
+        to: '阖家安康的你',
+        msg: '灯火可亲，丁未新岁如约而至。\n点亮一盏琉璃宫灯，奉上满怀金砂福气：\n祝你 2027 新春快乐，岁岁常欢愉，\n所念皆如愿，万事胜意长安宁！',
+        from: '惦记你的朋友',
+        theme: 0,
+        titleMode: 0
+      };
+
+      const PALETTES = [
+        {
+          id: 'cinnabar',
+          name: '朱砂流金',
+          swatch: 'linear-gradient(135deg, #ff333d, #ffd15c, #ff8833)',
+          bgTop: '#120305',
+          bgBottom: '#26060b',
+          primary: '#ff333d',
+          secondary: '#ff8833',
+          gold: '#ffd15c',
+          accent: '#ffad54',
+          ribbonA: '#ffd15c',
+          ribbonB: '#ff5247',
+          ring: '#e6523c',
+          fuCore: '#ffb224',
+          fuHighlight: '#ffd95e',
+          cssAccent: '#ff4754',
+          cssAccentSoft: '#ffd15c',
+          cssGlow: 'rgba(255, 86, 56, 0.42)',
+          cssGlassBg: 'rgba(34, 7, 12, 0.54)',
+          cssGlassStrong: 'rgba(26, 6, 10, 0.88)',
+          cssGlassBorder: 'rgba(255, 212, 128, 0.28)',
+          btnGrad: ['#ffe9b0', '#ffd15c', '#ff8833'],
+          fireworks: ['#ff333d', '#ffd15c', '#ff8833', '#fff0bf', '#ff5c6a']
+        },
+        {
+          id: 'imperial-plum',
+          name: '紫气东来',
+          swatch: 'linear-gradient(135deg, #ff477e, #ffe082, #52f2b8)',
+          bgTop: '#10041c',
+          bgBottom: '#24093a',
+          primary: '#ff477e',
+          secondary: '#b84dff',
+          gold: '#ffe082',
+          accent: '#52f2b8',
+          ribbonA: '#ffe082',
+          ribbonB: '#52f2b8',
+          ring: '#c76bff',
+          fuCore: '#ffc447',
+          fuHighlight: '#ffe385',
+          cssAccent: '#ff5c8f',
+          cssAccentSoft: '#ffe082',
+          cssGlow: 'rgba(255, 71, 126, 0.38)',
+          cssGlassBg: 'rgba(24, 9, 42, 0.56)',
+          cssGlassStrong: 'rgba(20, 7, 36, 0.88)',
+          cssGlassBorder: 'rgba(255, 224, 130, 0.28)',
+          btnGrad: ['#fff0be', '#ffe082', '#ff7aa8'],
+          fireworks: ['#ff477e', '#ffe082', '#52f2b8', '#d284ff', '#fff2c9']
+        },
+        {
+          id: 'jade-gold',
+          name: '翡翠琉璃金',
+          swatch: 'linear-gradient(135deg, #24d692, #ffd466, #ff5e5b)',
+          bgTop: '#03110d',
+          bgBottom: '#09261d',
+          primary: '#24d692',
+          secondary: '#0f9e71',
+          gold: '#ffd466',
+          accent: '#ff5e5b',
+          ribbonA: '#ffd466',
+          ribbonB: '#ff6e68',
+          ring: '#2cc88d',
+          fuCore: '#ffb82e',
+          fuHighlight: '#ffdc6b',
+          cssAccent: '#36e3a1',
+          cssAccentSoft: '#ffd466',
+          cssGlow: 'rgba(36, 214, 146, 0.34)',
+          cssGlassBg: 'rgba(7, 28, 22, 0.56)',
+          cssGlassStrong: 'rgba(5, 22, 17, 0.88)',
+          cssGlassBorder: 'rgba(255, 212, 102, 0.28)',
+          btnGrad: ['#fff0bc', '#ffd466', '#4ce2a8'],
+          fireworks: ['#24d692', '#ffd466', '#ff5e5b', '#fff1c4', '#72f2c0']
+        }
+      ];
+
+      const HEADLINES = [
+        {
+          id: 'xinchun',
+          label: '新春快乐',
+          main: '新春快乐',
+          sub: '恭贺新禧 · 2027 万事胜意'
+        },
+        {
+          id: 'ankang',
+          label: '阖家安康',
+          main: '阖家安康',
+          sub: '岁岁常欢愉 · 年年皆胜意'
+        },
+        {
+          id: 'caiyuan',
+          label: '财源广进',
+          main: '财源广进',
+          sub: '吉星高照 · 2027 好运连连'
+        }
+      ];
+
+      // 9 curated Spring Festival 2027 (丁未新春) templates (3 per headline mode)
+      const TEMPLATES = {
+        0: [
+          '灯火可亲，丁未新岁如约而至。\n点亮一盏琉璃宫灯，奉上满怀金砂福气：\n祝你 2027 新春快乐，岁岁常欢愉，\n所念皆如愿，万事胜意长安宁！',
+          '辞旧迎新，春风送暖入屠苏。\n愿这盏祈福宫灯照亮你 2027 的每一程，\n新岁有喜，春山可望，\n心有所悦，业有所成，一切皆得所愿！',
+          '爆竹声中一岁除，万家灯火映新途。\n把最诚挚的丁未新春祝福送给你：\n愿你新年眼里有光、心里有暖，\n好运如期而至，欢喜常伴朝夕！'
+        ],
+        1: [
+          '人间烟火处，年味正浓时。\n愿你与家人围炉守岁、笑语盈堂，\n2027 丁未新春，祝全家身体康健、平安顺遂，\n三餐四季皆温柔，岁岁年年长安康！',
+          '一愿家门康泰，二愿喜乐无忧，\n三愿 2027 的每一天都风调雨顺、满室生辉。\n千山万水隔不断挂念，\n祝你与挚爱亲朋阖家幸福、福寿绵长！',
+          '岁序更替，华章日新。\n愿这缕金砂福光照拂你的家人与生活，\n不慌不忙，无病无灾，\n2027 新春吉庆，阖家团圆永安宁！'
+        ],
+        2: [
+          '金灯高照，瑞气盈门！\n祝你 2027 丁未新春财源广进、八方来福，\n事业蒸蒸日上，收入节节攀高，\n钱包常鼓鼓，所行皆是黄金坦途！',
+          '春风得意启新程，祥云瑞气绕鸿运。\n愿你新的一年贵人常相助、好事接连来，\n2027 招财进宝、大展宏图，\n既有奔赴热爱的底气，也有满载而归的欢喜！',
+          '福字当头照，鸿运滚滚来！\n送你一盏流金聚宝宫灯，\n祝你 2027 新春顺风顺水顺财神，\n日进斗金不辛苦，万事顺心皆大吉！'
+        ]
+      };
+
+      function clampInt(value, min, max, fallback) {
+        const n = Number.parseInt(value, 10);
+        if (Number.isNaN(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function sanitizeText(value, maxLen, fallback) {
+        if (typeof value !== 'string') return fallback;
+        const trimmed = value.replace(/\r\n/g, '\n').trim();
+        if (!trimmed) return fallback;
+        return trimmed.slice(0, maxLen);
+      }
+
+      function normalizeState(raw = {}) {
+        return {
+          to: sanitizeText(raw.to, 24, DEFAULT_STATE.to),
+          msg: sanitizeText(raw.msg, 220, DEFAULT_STATE.msg),
+          from: sanitizeText(raw.from, 24, DEFAULT_STATE.from),
+          theme: clampInt(raw.theme, 0, PALETTES.length - 1, DEFAULT_STATE.theme),
+          titleMode: clampInt(raw.titleMode, 0, HEADLINES.length - 1, DEFAULT_STATE.titleMode)
+        };
+      }
+
+      function bytesToBase64Url(bytes) {
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 1) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        const base64 = btoa(binary);
+        return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+      }
+
+      function base64UrlToBytes(str) {
+        const normalized = str.replace(/-/g, '+').replace(/_/g, '/');
+        const padLen = (4 - (normalized.length % 4)) % 4;
+        const padded = normalized + '='.repeat(padLen);
+        const binary = atob(padded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function encodeCardState(state) {
+        const clean = normalizeState(state);
+        const compact = [clean.to, clean.msg, clean.from, clean.theme, clean.titleMode];
+        const json = JSON.stringify(compact);
+        const bytes = new TextEncoder().encode(json);
+        return bytesToBase64Url(bytes);
+      }
+
+      function decodeCardState(searchString = '') {
+        try {
+          const params = new URLSearchParams(searchString);
+          const encoded = params.get('c');
+          if (encoded) {
+            const bytes = base64UrlToBytes(encoded);
+            const json = new TextDecoder().decode(bytes);
+            const parsed = JSON.parse(json);
+            if (Array.isArray(parsed)) {
+              return normalizeState({
+                to: parsed[0],
+                msg: parsed[1],
+                from: parsed[2],
+                theme: parsed[3],
+                titleMode: parsed[4]
+              });
+            }
+            if (parsed && typeof parsed === 'object') {
+              return normalizeState(parsed);
+            }
+          }
+
+          if (
+            params.has('to') ||
+            params.has('msg') ||
+            params.has('from') ||
+            params.has('t') ||
+            params.has('h')
+          ) {
+            return normalizeState({
+              to: params.get('to') ?? DEFAULT_STATE.to,
+              msg: params.get('msg') ?? DEFAULT_STATE.msg,
+              from: params.get('from') ?? DEFAULT_STATE.from,
+              theme: params.get('t') ?? DEFAULT_STATE.theme,
+              titleMode: params.get('h') ?? DEFAULT_STATE.titleMode
+            });
+          }
+        } catch {
+          // Gracefully fall back to defaults if query string is malformed
+        }
+        return { ...DEFAULT_STATE };
+      }
+
+      function buildShareUrl(state, baseHref) {
+        const url = new URL(baseHref);
+        url.search = '';
+        url.hash = '';
+        url.searchParams.set('c', encodeCardState(state));
+        return url.toString();
+      }
+
+      // =========================================
+      // 2. Pure Web Audio Pentatonic Guzheng & Jade Bell Synth
+      //    五声古筝泛音 + 玉磬编钟 (Zero external audio files)
+      // =========================================
+      const PENTA_FREQ = {
+        G2: 98.0, A2: 110.0,
+        C3: 130.81, D3: 146.83, E3: 164.81, G3: 196.0, A3: 220.0,
+        C4: 261.63, D4: 293.66, E4: 329.63, G4: 392.0, A4: 440.0,
+        C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.0,
+        C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, A6: 1760.0
+      };
+
+      // Joyful Traditional Spring Festival Pentatonic Medley in C Major (宫商角徵羽)
+      // Part A: 《春节序曲》 festive dance motif
+      // Part B: 《恭喜恭喜》 & 《步步高》 style celebratory pentatonic phrases
+      const FESTIVE_SCORE = [
+        // --- Part A: 春节序曲 joyous dance motif ---
+        { beat: 0.0, m: 'G5', h: ['C3', 'G3', 'C4'], dur: 0.75, jade: true },
+        { beat: 0.75, m: 'A5', dur: 0.25 },
+        { beat: 1.0, m: 'G5', dur: 0.5 },
+        { beat: 1.5, m: 'E5', dur: 0.5 },
+        { beat: 2.0, m: 'G5', h: ['G3', 'D4'], dur: 1.0 },
+        { beat: 3.0, m: 'A5', dur: 0.5 },
+        { beat: 3.5, m: 'C6', dur: 0.5 },
+
+        { beat: 4.0, m: 'A5', h: ['A3', 'E4', 'A4'], dur: 0.5, jade: true },
+        { beat: 4.5, m: 'G5', dur: 0.5 },
+        { beat: 5.0, m: 'E5', dur: 0.5 },
+        { beat: 5.5, m: 'G5', dur: 0.5 },
+        { beat: 6.0, m: 'D5', h: ['G3', 'D4', 'G4'], dur: 1.5 },
+        { beat: 7.5, m: 'E5', dur: 0.5 },
+
+        { beat: 8.0, m: 'G5', h: ['C3', 'G3', 'E4'], dur: 0.75 },
+        { beat: 8.75, m: 'A5', dur: 0.25 },
+        { beat: 9.0, m: 'G5', dur: 0.5 },
+        { beat: 9.5, m: 'E5', dur: 0.5 },
+        { beat: 10.0, m: 'D5', h: ['D3', 'A3', 'D4'], dur: 0.5 },
+        { beat: 10.5, m: 'E5', dur: 0.5 },
+        { beat: 11.0, m: 'G5', dur: 0.5 },
+        { beat: 11.5, m: 'E5', dur: 0.5 },
+
+        { beat: 12.0, m: 'D5', h: ['G3', 'D4'], dur: 0.75 },
+        { beat: 12.75, m: 'E5', dur: 0.25 },
+        { beat: 13.0, m: 'D5', dur: 0.5 },
+        { beat: 13.5, m: 'A4', dur: 0.5 },
+        { beat: 14.0, m: 'C5', h: ['C3', 'G3', 'C4', 'E4'], dur: 2.0, jade: true },
+
+        // Bright answering dance phrase
+        { beat: 16.0, m: 'C6', h: ['C3', 'G3', 'C4'], dur: 0.75, jade: true },
+        { beat: 16.75, m: 'D6', dur: 0.25 },
+        { beat: 17.0, m: 'C6', dur: 0.5 },
+        { beat: 17.5, m: 'A5', dur: 0.5 },
+        { beat: 18.0, m: 'G5', h: ['E3', 'G3', 'C4'], dur: 1.0 },
+        { beat: 19.0, m: 'A5', dur: 0.5 },
+        { beat: 19.5, m: 'G5', dur: 0.5 },
+
+        { beat: 20.0, m: 'E5', h: ['A3', 'E4'], dur: 0.5 },
+        { beat: 20.5, m: 'G5', dur: 0.5 },
+        { beat: 21.0, m: 'A5', dur: 0.5 },
+        { beat: 21.5, m: 'C6', dur: 0.5 },
+        { beat: 22.0, m: 'D6', h: ['D3', 'A3', 'D4', 'G4'], dur: 1.5, jade: true },
+        { beat: 23.5, m: 'C6', dur: 0.5 },
+
+        { beat: 24.0, m: 'A5', h: ['A3', 'E4'], dur: 0.5 },
+        { beat: 24.5, m: 'G5', dur: 0.5 },
+        { beat: 25.0, m: 'E5', dur: 0.5 },
+        { beat: 25.5, m: 'G5', dur: 0.5 },
+        { beat: 26.0, m: 'A5', h: ['G3', 'D4'], dur: 0.5 },
+        { beat: 26.5, m: 'G5', dur: 0.5 },
+        { beat: 27.0, m: 'E5', dur: 0.5 },
+        { beat: 27.5, m: 'D5', dur: 0.5 },
+        { beat: 28.0, m: 'C5', h: ['C3', 'G3', 'C4', 'G4'], dur: 2.0, jade: true },
+
+        // Sparkling pentatonic arpeggio bridge
+        { beat: 30.25, m: 'G5', dur: 0.35 },
+        { beat: 30.6, m: 'A5', dur: 0.35 },
+        { beat: 30.95, m: 'C6', dur: 0.35 },
+        { beat: 31.3, m: 'D6', dur: 0.35 },
+
+        // --- Part B: 恭喜恭喜 & 步步高 celebratory pentatonic phrases ---
+        { beat: 32.0, m: 'E5', h: ['C3', 'G3', 'C4'], dur: 0.5, jade: true },
+        { beat: 32.5, m: 'E5', dur: 0.5 },
+        { beat: 33.0, m: 'G5', dur: 0.5 },
+        { beat: 33.5, m: 'A5', dur: 0.5 },
+        { beat: 34.0, m: 'C6', h: ['A3', 'E4', 'A4'], dur: 1.0 },
+        { beat: 35.0, m: 'A5', dur: 0.5 },
+        { beat: 35.5, m: 'G5', dur: 0.5 },
+
+        { beat: 36.0, m: 'E5', h: ['G3', 'D4'], dur: 0.5 },
+        { beat: 36.5, m: 'G5', dur: 0.5 },
+        { beat: 37.0, m: 'A5', dur: 0.5 },
+        { beat: 37.5, m: 'G5', dur: 0.5 },
+        { beat: 38.0, m: 'E5', h: ['C3', 'G3', 'E4'], dur: 1.5, jade: true },
+        { beat: 39.5, m: 'D5', dur: 0.5 },
+
+        // Rising 步步高-style festive lift
+        { beat: 40.0, m: 'C5', h: ['C3', 'G3', 'C4'], dur: 0.5 },
+        { beat: 40.5, m: 'D5', dur: 0.5 },
+        { beat: 41.0, m: 'E5', dur: 0.5 },
+        { beat: 41.5, m: 'G5', dur: 0.5 },
+        { beat: 42.0, m: 'A5', h: ['D3', 'A3', 'D4'], dur: 0.75, jade: true },
+        { beat: 42.75, m: 'G5', dur: 0.25 },
+        { beat: 43.0, m: 'A5', dur: 0.5 },
+        { beat: 43.5, m: 'C6', dur: 0.5 },
+
+        { beat: 44.0, m: 'D6', h: ['G3', 'D4', 'G4'], dur: 0.75, jade: true },
+        { beat: 44.75, m: 'C6', dur: 0.25 },
+        { beat: 45.0, m: 'A5', dur: 0.5 },
+        { beat: 45.5, m: 'G5', dur: 0.5 },
+        { beat: 46.0, m: 'E5', h: ['C3', 'G3', 'C4'], dur: 0.5 },
+        { beat: 46.5, m: 'G5', dur: 0.5 },
+        { beat: 47.0, m: 'A5', dur: 0.5 },
+        { beat: 47.5, m: 'C6', dur: 0.5 },
+
+        { beat: 48.0, m: 'E6', h: ['C3', 'G3', 'C4', 'E4'], dur: 1.0, jade: true },
+        { beat: 49.0, m: 'D6', dur: 0.5 },
+        { beat: 49.5, m: 'C6', dur: 0.5 },
+        { beat: 50.0, m: 'A5', h: ['A3', 'E4'], dur: 0.5 },
+        { beat: 50.5, m: 'G5', dur: 0.5 },
+        { beat: 51.0, m: 'E5', dur: 0.5 },
+        { beat: 51.5, m: 'G5', dur: 0.5 },
+
+        { beat: 52.0, m: 'A5', h: ['G3', 'D4'], dur: 0.5 },
+        { beat: 52.5, m: 'G5', dur: 0.5 },
+        { beat: 53.0, m: 'E5', dur: 0.5 },
+        { beat: 53.5, m: 'D5', dur: 0.5 },
+        { beat: 54.0, m: 'C5', h: ['C3', 'G3', 'C4', 'E4', 'G4'], dur: 2.8, jade: true }
+      ];
+
+      const TOTAL_BEATS = 58.0;
+      const TEMPO_BPM = 110;
+      const SECONDS_PER_BEAT = 60 / TEMPO_BPM;
+
+      class GuzhengJadeAudio {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.dryGain = null;
+          this.wetGain = null;
+          this.muted = false;
+          this.started = false;
+          this.timerId = null;
+          this.nextLoopStart = 0;
+          this.noteCursor = 0;
+
+          this._onVisibilityChange = this._handleVisibilityChange.bind(this);
+          document.addEventListener('visibilitychange', this._onVisibilityChange);
+        }
+
+        _initContext() {
+          if (this.ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+
+          this.ctx = new AudioCtx();
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0 : 0.72;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.dryGain = this.ctx.createGain();
+          this.dryGain.gain.value = 0.68;
+          this.dryGain.connect(this.masterGain);
+
+          // Procedural stereo concert-hall reverb (2.3s warm shimmering tail)
+          const convolver = this.ctx.createConvolver();
+          convolver.buffer = this._createReverbImpulse(2.3, 2.7);
+
+          const reverbFilter = this.ctx.createBiquadFilter();
+          reverbFilter.type = 'lowpass';
+          reverbFilter.frequency.value = 3200;
+
+          this.wetGain = this.ctx.createGain();
+          this.wetGain.gain.value = 0.44;
+
+          this.wetGain.connect(convolver);
+          convolver.connect(reverbFilter);
+          reverbFilter.connect(this.masterGain);
+        }
+
+        _createReverbImpulse(durationSec, decay) {
+          const sampleRate = this.ctx.sampleRate;
+          const length = Math.floor(sampleRate * durationSec);
+          const buffer = this.ctx.createBuffer(2, length, sampleRate);
+          for (let ch = 0; ch < 2; ch += 1) {
+            const data = buffer.getChannelData(ch);
+            let prev = 0;
+            for (let i = 0; i < length; i += 1) {
+              const env = Math.pow(1 - i / length, decay);
+              const white = Math.random() * 2 - 1;
+              prev = prev * 0.48 + white * 0.52;
+              data[i] = prev * env * 0.44;
+            }
+          }
+          return buffer;
+        }
+
+        unlockAndPlay() {
+          this._initContext();
+          if (!this.ctx) return;
+
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+
+          if (!this.started) {
+            this.started = true;
+            this.noteCursor = 0;
+            this.nextLoopStart = this.ctx.currentTime + 0.72;
+            this._startScheduler();
+          }
+        }
+
+        _startScheduler() {
+          if (this.timerId) clearInterval(this.timerId);
+          const lookaheadSec = 0.25;
+
+          this.timerId = setInterval(() => {
+            if (!this.ctx || this.ctx.state !== 'running') return;
+            const now = this.ctx.currentTime;
+
+            while (true) {
+              const event = FESTIVE_SCORE[this.noteCursor];
+              const eventTime = this.nextLoopStart + event.beat * SECONDS_PER_BEAT;
+              if (eventTime > now + lookaheadSec) break;
+
+              if (eventTime >= now - 0.05) {
+                const mFreq = PENTA_FREQ[event.m];
+                this._playGuzhengPluck(
+                  mFreq,
+                  eventTime,
+                  0.21,
+                  event.dur * SECONDS_PER_BEAT + 1.35
+                );
+                if (event.jade && mFreq) {
+                  this._playJadeBell(mFreq, eventTime + 0.008, 0.11, 2.2);
+                }
+                if (event.h) {
+                  event.h.forEach((noteName, idx) => {
+                    const freq = PENTA_FREQ[noteName];
+                    if (freq) {
+                      this._playLowZheng(freq, eventTime + idx * 0.026, 0.085, 2.1);
+                    }
+                  });
+                }
+              }
+
+              this.noteCursor += 1;
+              if (this.noteCursor >= FESTIVE_SCORE.length) {
+                this.noteCursor = 0;
+                this.nextLoopStart += TOTAL_BEATS * SECONDS_PER_BEAT;
+              }
+            }
+          }, 60);
+        }
+
+        // Authentic plucked silk-string guzheng synthesis with brightness sweep
+        _playGuzhengPluck(freq, startTime, velocity, releaseSec) {
+          if (!this.ctx || !freq) return;
+          const endTime = startTime + releaseSec;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.Q.value = 1.6;
+          filter.frequency.setValueAtTime(Math.min(5400, freq * 7.0), startTime);
+          filter.frequency.exponentialRampToValueAtTime(
+            Math.max(580, freq * 1.45),
+            startTime + 0.34
+          );
+
+          // Main plucked string (sawtooth + triangle blend)
+          const osc1 = this.ctx.createOscillator();
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq * 1.003, startTime);
+          osc1.frequency.exponentialRampToValueAtTime(freq, startTime + 0.032);
+
+          const osc2 = this.ctx.createOscillator();
+          osc2.type = 'sawtooth';
+          osc2.frequency.setValueAtTime(freq, startTime);
+
+          const g1 = this.ctx.createGain();
+          g1.gain.setValueAtTime(0.0001, startTime);
+          g1.gain.linearRampToValueAtTime(velocity, startTime + 0.0045);
+          g1.gain.exponentialRampToValueAtTime(velocity * 0.28, startTime + 0.22);
+          g1.gain.exponentialRampToValueAtTime(0.0001, endTime);
+
+          const g2 = this.ctx.createGain();
+          g2.gain.setValueAtTime(0.0001, startTime);
+          g2.gain.linearRampToValueAtTime(velocity * 0.32, startTime + 0.003);
+          g2.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(0.45, releaseSec * 0.4));
+
+          // Bright harmonic ping (nail pluck overtone)
+          const osc3 = this.ctx.createOscillator();
+          osc3.type = 'sine';
+          osc3.frequency.setValueAtTime(freq * 3.0, startTime);
+
+          const g3 = this.ctx.createGain();
+          g3.gain.setValueAtTime(0.0001, startTime);
+          g3.gain.linearRampToValueAtTime(velocity * 0.14, startTime + 0.002);
+          g3.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.11);
+
+          osc1.connect(g1);
+          osc2.connect(g2);
+          osc3.connect(g3);
+          g1.connect(filter);
+          g2.connect(filter);
+          g3.connect(this.dryGain);
+
+          filter.connect(this.dryGain);
+          filter.connect(this.wetGain);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc3.start(startTime);
+          osc1.stop(endTime + 0.03);
+          osc2.stop(startTime + 0.5);
+          osc3.stop(startTime + 0.14);
+        }
+
+        // Crystalline jade chime / bianzhong bell (玉磬编钟)
+        _playJadeBell(freq, startTime, velocity, releaseSec) {
+          if (!this.ctx || !freq) return;
+          const endTime = startTime + releaseSec;
+
+          const osc1 = this.ctx.createOscillator();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, startTime);
+
+          const g1 = this.ctx.createGain();
+          g1.gain.setValueAtTime(0.0001, startTime);
+          g1.gain.linearRampToValueAtTime(velocity, startTime + 0.005);
+          g1.gain.exponentialRampToValueAtTime(0.0001, endTime);
+
+          // Characteristic jade/bronze chime overtone (~2.76x)
+          const osc2 = this.ctx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2.756, startTime);
+
+          const g2 = this.ctx.createGain();
+          g2.gain.setValueAtTime(0.0001, startTime);
+          g2.gain.linearRampToValueAtTime(velocity * 0.24, startTime + 0.003);
+          g2.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(0.68, releaseSec * 0.4));
+
+          osc1.connect(g1);
+          osc2.connect(g2);
+          g1.connect(this.dryGain);
+          g1.connect(this.wetGain);
+          g2.connect(this.wetGain);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc1.stop(endTime + 0.03);
+          osc2.stop(startTime + 0.75);
+        }
+
+        // Warm low accompaniment silk string
+        _playLowZheng(freq, startTime, velocity, releaseSec) {
+          if (!this.ctx || !freq) return;
+          const osc = this.ctx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1150, startTime);
+          filter.frequency.exponentialRampToValueAtTime(340, startTime + 0.55);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(velocity, startTime + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + releaseSec);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.dryGain);
+          gain.connect(this.wetGain);
+
+          osc.start(startTime);
+          osc.stop(startTime + releaseSec + 0.03);
+        }
+
+        // Sweeping upward pentatonic guzheng glissando (古筝刮奏) + jade bell chord
+        playIgniteGlissando() {
+          this._initContext();
+          if (!this.ctx || this.muted) return;
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+
+          const sweep = [
+            'C4', 'D4', 'E4', 'G4', 'A4',
+            'C5', 'D5', 'E5', 'G5', 'A5',
+            'C6', 'D6', 'E6', 'G6'
+          ];
+          const now = this.ctx.currentTime + 0.02;
+          sweep.forEach((note, idx) => {
+            this._playGuzhengPluck(PENTA_FREQ[note], now + idx * 0.044, 0.14, 1.55);
+          });
+          // Crown jade chime chord
+          const chimeAt = now + sweep.length * 0.044 + 0.02;
+          this._playJadeBell(PENTA_FREQ.C5, chimeAt, 0.15, 2.5);
+          this._playJadeBell(PENTA_FREQ.G5, chimeAt + 0.03, 0.13, 2.4);
+          this._playJadeBell(PENTA_FREQ.C6, chimeAt + 0.06, 0.12, 2.3);
+        }
+
+        // Festive pentatonic firework chime cascade
+        playFireworkChime() {
+          if (!this.ctx || this.muted || this.ctx.state !== 'running') return;
+          const pool = ['G5', 'A5', 'C6', 'D6', 'E6', 'G6'];
+          const now = this.ctx.currentTime;
+          for (let i = 0; i < 3; i += 1) {
+            const note = pool[Math.floor(Math.random() * pool.length)];
+            this._playJadeBell(PENTA_FREQ[note], now + i * 0.048, 0.095, 1.25);
+          }
+          // Warm celebratory low resonant bell pulse
+          this._playLowZheng(PENTA_FREQ.C3, now, 0.09, 0.9);
+        }
+
+        toggleMute() {
+          this.muted = !this.muted;
+          if (this.ctx && this.masterGain) {
+            const now = this.ctx.currentTime;
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.72, now, 0.06);
+            if (!this.muted && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+          }
+          return this.muted;
+        }
+
+        _handleVisibilityChange() {
+          if (!this.ctx || !this.started) return;
+          if (document.hidden) {
+            if (this.ctx.state === 'running') {
+              this.ctx.suspend().catch(() => {});
+            }
+          } else if (!this.muted && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        dispose() {
+          document.removeEventListener('visibilitychange', this._onVisibilityChange);
+          if (this.timerId) clearInterval(this.timerId);
+          if (this.ctx) this.ctx.close().catch(() => {});
+        }
+      }
+
+      // =========================================
+      // 3. 3D Peony & Auspicious Ring Fireworks + Golden Spark Trail
+      // =========================================
+      const SPARK_VERTEX_SHADER = /* glsl */ `
+        attribute float aLife;
+        attribute float aMaxLife;
+        attribute float aSize;
+        attribute vec3 aColor;
+        attribute float aTwinkle;
+
+        uniform float uPixelRatio;
+        uniform float uTime;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float progress = clamp(1.0 - (aLife / max(aMaxLife, 0.001)), 0.0, 1.0);
+          float fadeIn = smoothstep(0.0, 0.07, progress);
+          float fadeOut = pow(1.0 - progress, 1.65);
+          float sparkle = 0.74 + 0.26 * sin(uTime * 19.0 + aTwinkle);
+
+          vColor = aColor;
+          vAlpha = aLife > 0.0 ? fadeIn * fadeOut * sparkle : 0.0;
+
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          float sizeFactor = mix(1.18, 0.36, progress);
+          gl_PointSize = aLife > 0.0
+            ? clamp(aSize * sizeFactor * uPixelRatio * (18.0 / max(-mvPosition.z, 1.0)), 1.5, 46.0)
+            : 0.0;
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `;
+
+      const SPARK_FRAGMENT_SHADER = /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          if (vAlpha <= 0.005) discard;
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+
+          float core = pow(1.0 - d, 2.2);
+          vec3 col = mix(vColor, vec3(1.0, 0.96, 0.85), core * 0.42);
+          gl_FragColor = vec4(col, core * vAlpha * 0.68);
+        }
+      `;
+
+      class FestiveFireworksAndTrail {
+        constructor(scene, initialHexes) {
+          this.scene = scene;
+          this.paletteColors = initialHexes.map((hex) => new THREE.Color(hex));
+
+          // 1. Fingertip Golden Spark Trail
+          this.trailCount = 260;
+          this.trailCursor = 0;
+          this.trailPositions = new Float32Array(this.trailCount * 3);
+          this.trailVelocities = new Float32Array(this.trailCount * 3);
+          this.trailLife = new Float32Array(this.trailCount);
+          this.trailMaxLife = new Float32Array(this.trailCount);
+          this.trailSize = new Float32Array(this.trailCount);
+          this.trailColors = new Float32Array(this.trailCount * 3);
+          this.trailTwinkle = new Float32Array(this.trailCount);
+
+          for (let i = 0; i < this.trailCount; i += 1) {
+            this.trailMaxLife[i] = 1.0;
+            this.trailTwinkle[i] = Math.random() * Math.PI * 2;
+          }
+
+          const trailGeo = new THREE.BufferGeometry();
+          trailGeo.setAttribute('position', new THREE.BufferAttribute(this.trailPositions, 3));
+          trailGeo.setAttribute('aLife', new THREE.BufferAttribute(this.trailLife, 1));
+          trailGeo.setAttribute('aMaxLife', new THREE.BufferAttribute(this.trailMaxLife, 1));
+          trailGeo.setAttribute('aSize', new THREE.BufferAttribute(this.trailSize, 1));
+          trailGeo.setAttribute('aColor', new THREE.BufferAttribute(this.trailColors, 3));
+          trailGeo.setAttribute('aTwinkle', new THREE.BufferAttribute(this.trailTwinkle, 1));
+
+          this.trailMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+              uTime: { value: 0 }
+            },
+            vertexShader: SPARK_VERTEX_SHADER,
+            fragmentShader: SPARK_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.trailPoints = new THREE.Points(trailGeo, this.trailMaterial);
+          this.trailPoints.frustumCulled = false;
+          this.scene.add(this.trailPoints);
+
+          // 2. Red-Gold Peony & Auspicious Ring 3D Fireworks
+          this.maxBursts = 6;
+          this.particlesPerBurst = 250;
+          this.fwCount = this.maxBursts * this.particlesPerBurst;
+          this.burstCursor = 0;
+
+          this.fwPositions = new Float32Array(this.fwCount * 3);
+          this.fwVelocities = new Float32Array(this.fwCount * 3);
+          this.fwLife = new Float32Array(this.fwCount);
+          this.fwMaxLife = new Float32Array(this.fwCount);
+          this.fwSize = new Float32Array(this.fwCount);
+          this.fwColors = new Float32Array(this.fwCount * 3);
+          this.fwTwinkle = new Float32Array(this.fwCount);
+
+          for (let i = 0; i < this.fwCount; i += 1) {
+            this.fwMaxLife[i] = 1.0;
+            this.fwTwinkle[i] = Math.random() * Math.PI * 2;
+          }
+
+          const fwGeo = new THREE.BufferGeometry();
+          fwGeo.setAttribute('position', new THREE.BufferAttribute(this.fwPositions, 3));
+          fwGeo.setAttribute('aLife', new THREE.BufferAttribute(this.fwLife, 1));
+          fwGeo.setAttribute('aMaxLife', new THREE.BufferAttribute(this.fwMaxLife, 1));
+          fwGeo.setAttribute('aSize', new THREE.BufferAttribute(this.fwSize, 1));
+          fwGeo.setAttribute('aColor', new THREE.BufferAttribute(this.fwColors, 3));
+          fwGeo.setAttribute('aTwinkle', new THREE.BufferAttribute(this.fwTwinkle, 1));
+
+          this.fwMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+              uTime: { value: 0 }
+            },
+            vertexShader: SPARK_VERTEX_SHADER,
+            fragmentShader: SPARK_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.fwPoints = new THREE.Points(fwGeo, this.fwMaterial);
+          this.fwPoints.frustumCulled = false;
+          this.scene.add(this.fwPoints);
+        }
+
+        setPalette(hexList) {
+          this.paletteColors = hexList.map((hex) => new THREE.Color(hex));
+        }
+
+        setPixelRatio(ratio) {
+          this.trailMaterial.uniforms.uPixelRatio.value = ratio;
+          this.fwMaterial.uniforms.uPixelRatio.value = ratio;
+        }
+
+        emitTrail(worldPos, count = 3) {
+          for (let k = 0; k < count; k += 1) {
+            const idx = this.trailCursor;
+            this.trailCursor = (this.trailCursor + 1) % this.trailCount;
+
+            const i3 = idx * 3;
+            const jitter = 0.14;
+            this.trailPositions[i3] = worldPos.x + (Math.random() - 0.5) * jitter;
+            this.trailPositions[i3 + 1] = worldPos.y + (Math.random() - 0.5) * jitter;
+            this.trailPositions[i3 + 2] = worldPos.z + (Math.random() - 0.5) * jitter;
+
+            this.trailVelocities[i3] = (Math.random() - 0.5) * 0.62;
+            this.trailVelocities[i3 + 1] = 0.3 + Math.random() * 0.62;
+            this.trailVelocities[i3 + 2] = (Math.random() - 0.5) * 0.62;
+
+            const maxLife = 0.55 + Math.random() * 0.48;
+            this.trailLife[idx] = maxLife;
+            this.trailMaxLife[idx] = maxLife;
+            this.trailSize[idx] = 4.2 + Math.random() * 4.4;
+
+            // Favor molten gold + primary palette sparks
+            const col =
+              Math.random() < 0.58
+                ? this.paletteColors[1]
+                : this.paletteColors[Math.floor(Math.random() * this.paletteColors.length)];
+            this.trailColors[i3] = col.r;
+            this.trailColors[i3 + 1] = col.g;
+            this.trailColors[i3 + 2] = col.b;
+          }
+
+          this.trailPoints.geometry.attributes.position.needsUpdate = true;
+          this.trailPoints.geometry.attributes.aLife.needsUpdate = true;
+          this.trailPoints.geometry.attributes.aMaxLife.needsUpdate = true;
+          this.trailPoints.geometry.attributes.aSize.needsUpdate = true;
+          this.trailPoints.geometry.attributes.aColor.needsUpdate = true;
+        }
+
+        spawnFirework(origin, scale = 1.0, forceRing = false) {
+          const startIdx = this.burstCursor * this.particlesPerBurst;
+          this.burstCursor = (this.burstCursor + 1) % this.maxBursts;
+
+          const crimsonColor = this.paletteColors[0];
+          const goldColor = this.paletteColors[1];
+          const accentColor = this.paletteColors[2] || goldColor;
+          const isAuspiciousRing = forceRing || Math.random() < 0.38;
+
+          // Random tilt for auspicious ring orientation
+          const tiltX = (Math.random() - 0.5) * 0.85;
+          const tiltZ = (Math.random() - 0.5) * 0.75;
+          const cosX = Math.cos(tiltX);
+          const sinX = Math.sin(tiltX);
+          const cosZ = Math.cos(tiltZ);
+          const sinZ = Math.sin(tiltZ);
+
+          for (let i = 0; i < this.particlesPerBurst; i += 1) {
+            const idx = startIdx + i;
+            const i3 = idx * 3;
+
+            this.fwPositions[i3] = origin.x;
+            this.fwPositions[i3 + 1] = origin.y;
+            this.fwPositions[i3 + 2] = origin.z;
+
+            let vx;
+            let vy;
+            let vz;
+            let col;
+
+            if (isAuspiciousRing) {
+              if (i < this.particlesPerBurst * 0.58) {
+                // Outer luminous auspicious golden ring
+                const a = (i / (this.particlesPerBurst * 0.58)) * Math.PI * 2;
+                const rSpeed = (3.4 + (Math.random() - 0.5) * 0.45) * scale;
+                const rx = Math.cos(a) * rSpeed;
+                const ry = Math.sin(a) * rSpeed;
+                const rz = (Math.random() - 0.5) * 0.35 * scale;
+                // Tilt ring in 3D space
+                const y1 = ry * cosX - rz * sinX;
+                const z1 = ry * sinX + rz * cosX;
+                vx = rx * cosZ - y1 * sinZ;
+                vy = rx * sinZ + y1 * cosZ + 0.55;
+                vz = z1;
+                col = i % 3 === 0 ? crimsonColor : goldColor;
+              } else {
+                // Inner crimson-amber peony pistil burst
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const speed = (1.1 + Math.random() * 1.45) * scale;
+                vx = Math.sin(phi) * Math.cos(theta) * speed;
+                vy = Math.cos(phi) * speed + 0.65;
+                vz = Math.sin(phi) * Math.sin(theta) * speed;
+                col = Math.random() < 0.65 ? crimsonColor : accentColor;
+              }
+            } else {
+              // Dual-layer Imperial Red-Gold Peony burst (牡丹烟花)
+              const theta = Math.random() * Math.PI * 2;
+              const phi = Math.acos(2 * Math.random() - 1);
+              const petalLobe = 1.0 + 0.14 * Math.sin(theta * 6.0) * Math.sin(phi * 3.0);
+              const isInnerGold = i % 3 === 0;
+              const speed =
+                (isInnerGold
+                  ? 1.4 + Math.random() * 1.35
+                  : (2.75 + Math.random() * 2.2) * petalLobe) * scale;
+              vx = Math.sin(phi) * Math.cos(theta) * speed;
+              vy = Math.cos(phi) * speed + 0.72;
+              vz = Math.sin(phi) * Math.sin(theta) * speed;
+              col = isInnerGold
+                ? goldColor
+                : Math.random() < 0.68
+                  ? crimsonColor
+                  : accentColor;
+            }
+
+            this.fwVelocities[i3] = vx;
+            this.fwVelocities[i3 + 1] = vy;
+            this.fwVelocities[i3 + 2] = vz;
+
+            const life = 1.35 + Math.random() * 0.92;
+            this.fwLife[idx] = life;
+            this.fwMaxLife[idx] = life;
+            this.fwSize[idx] = 4.6 + Math.random() * 5.0;
+
+            this.fwColors[i3] = col.r;
+            this.fwColors[i3 + 1] = col.g;
+            this.fwColors[i3 + 2] = col.b;
+          }
+
+          this.fwPoints.geometry.attributes.position.needsUpdate = true;
+          this.fwPoints.geometry.attributes.aLife.needsUpdate = true;
+          this.fwPoints.geometry.attributes.aMaxLife.needsUpdate = true;
+          this.fwPoints.geometry.attributes.aSize.needsUpdate = true;
+          this.fwPoints.geometry.attributes.aColor.needsUpdate = true;
+        }
+
+        update(dt, elapsedTime) {
+          this.trailMaterial.uniforms.uTime.value = elapsedTime;
+          this.fwMaterial.uniforms.uTime.value = elapsedTime;
+
+          let trailActive = false;
+          for (let i = 0; i < this.trailCount; i += 1) {
+            if (this.trailLife[i] > 0) {
+              trailActive = true;
+              this.trailLife[i] = Math.max(0, this.trailLife[i] - dt);
+              const i3 = i * 3;
+              this.trailPositions[i3] += this.trailVelocities[i3] * dt;
+              this.trailPositions[i3 + 1] += this.trailVelocities[i3 + 1] * dt;
+              this.trailPositions[i3 + 2] += this.trailVelocities[i3 + 2] * dt;
+              this.trailVelocities[i3] *= 0.96;
+              this.trailVelocities[i3 + 1] *= 0.96;
+              this.trailVelocities[i3 + 2] *= 0.96;
+            }
+          }
+          if (trailActive) {
+            this.trailPoints.geometry.attributes.position.needsUpdate = true;
+            this.trailPoints.geometry.attributes.aLife.needsUpdate = true;
+          }
+
+          let fwActive = false;
+          const drag = Math.pow(0.28, dt);
+          const gravity = -2.1 * dt;
+          for (let i = 0; i < this.fwCount; i += 1) {
+            if (this.fwLife[i] > 0) {
+              fwActive = true;
+              this.fwLife[i] = Math.max(0, this.fwLife[i] - dt);
+              const i3 = i * 3;
+              this.fwVelocities[i3] *= drag;
+              this.fwVelocities[i3 + 1] = this.fwVelocities[i3 + 1] * drag + gravity;
+              this.fwVelocities[i3 + 2] *= drag;
+
+              this.fwPositions[i3] += this.fwVelocities[i3] * dt;
+              this.fwPositions[i3 + 1] += this.fwVelocities[i3 + 1] * dt;
+              this.fwPositions[i3 + 2] += this.fwVelocities[i3 + 2] * dt;
+            }
+          }
+          if (fwActive) {
+            this.fwPoints.geometry.attributes.position.needsUpdate = true;
+            this.fwPoints.geometry.attributes.aLife.needsUpdate = true;
+          }
+        }
+
+        dispose() {
+          this.trailPoints.geometry.dispose();
+          this.trailMaterial.dispose();
+          this.fwPoints.geometry.dispose();
+          this.fwMaterial.dispose();
+        }
+      }
+
+      // =========================================
+      // 4. GLSL Shaders for 3D Palace Lantern & Volumetric "福" Core
+      // =========================================
+      const SKY_VERTEX_SHADER = /* glsl */ `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `;
+
+      const SKY_FRAGMENT_SHADER = /* glsl */ `
+        uniform vec3 uBgTop;
+        uniform vec3 uBgBottom;
+        uniform vec3 uGlowColor;
+        uniform float uTime;
+        varying vec3 vWorldPos;
+
+        void main() {
+          vec3 dir = normalize(vWorldPos);
+          float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
+          vec3 col = mix(uBgBottom, uBgTop, smoothstep(0.14, 0.88, h));
+
+          // Subtle imperial auspicious mist glow behind the palace lantern
+          float wave = sin(dir.x * 2.5 + uTime * 0.07) * cos(dir.z * 2.2 - uTime * 0.05);
+          float mist = smoothstep(0.48, -0.22, abs(dir.y - 0.04 + wave * 0.1));
+          col += uGlowColor * mist * 0.12;
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      // Translucent Palace Lantern (Body + 8 Golden Meridian Ribs + Ornate Crown & Base Rim)
+      // aPartType: 0 = translucent silk body, 1 = golden meridian rib, 2 = ornate crown/rim filigree
+      const LANTERN_VERTEX_SHADER = /* glsl */ `
+        attribute vec3 aStartPos;
+        attribute float aHeightRatio;
+        attribute float aPartType;
+        attribute float aShade;
+        attribute float aSize;
+        attribute float aPhase;
+
+        uniform float uTime;
+        uniform float uAssemble;
+        uniform float uPixelRatio;
+        uniform float uFlare;
+        uniform vec3 uColorPrimary;
+        uniform vec3 uColorSecondary;
+        uniform vec3 uColorGold;
+        uniform vec3 uColorAccent;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        float easeOutCubic(float t) {
+          return 1.0 - pow(1.0 - t, 3.0);
+        }
+
+        void main() {
+          float delay = aHeightRatio * 0.34 + fract(aPhase * 1.91) * 0.16;
+          float localP = clamp((uAssemble - delay) / (1.0 - delay + 0.001), 0.0, 1.0);
+          float p = easeOutCubic(localP);
+
+          // Gently drifting crimson-gold embers before tap
+          vec3 startPos = aStartPos;
+          float introAngle = uTime * 0.15 + aPhase * 0.22;
+          float cs = cos(introAngle);
+          float sn = sin(introAngle);
+          startPos.xz = mat2(cs, -sn, sn, cs) * startPos.xz;
+          startPos.y += sin(uTime * 0.65 + aPhase) * 0.36;
+
+          vec3 pos = mix(startPos, position, p);
+          float swirlAngle = (1.0 - p) * (4.8 + aHeightRatio * 2.2) * smoothstep(0.0, 0.08, localP);
+          float swC = cos(swirlAngle);
+          float swS = sin(swirlAngle);
+          pos.xz = mat2(swC, -swS, swS, swC) * pos.xz;
+
+          // Subtle imperial lantern warm breath when assembled
+          float breathe = sin(uTime * 1.35 + aHeightRatio * 3.8 + aPhase * 0.4) * 0.018 * p;
+          pos.xz *= (1.0 + breathe);
+          pos.y += sin(uTime * 0.95) * 0.035 * p;
+
+          float twinkle = 0.76 + 0.24 * sin(uTime * (2.2 + fract(aPhase) * 2.0) + aPhase * 6.2831);
+          float introDim = mix(0.45, 1.0, p);
+
+          vec3 col;
+          float baseAlpha;
+          if (aPartType < 0.5) {
+            // Translucent crimson/jade glazed lantern body (~0.46 alpha so inner 福 core shines through!)
+            vec3 silkCol = mix(uColorPrimary, uColorSecondary, clamp(aShade * 0.65, 0.0, 1.0));
+            // Warm inner core radiance glow toward the middle of the lantern
+            float midGlow = sin(clamp(aHeightRatio, 0.0, 1.0) * 3.14159265);
+            silkCol = mix(silkCol, uColorAccent, midGlow * 0.26);
+            col = silkCol * (0.94 + uFlare * 0.25);
+            baseAlpha = 0.46;
+          } else if (aPartType < 1.5) {
+            // 8 glowing golden meridian ribs
+            col = mix(uColorGold, uColorAccent, aShade * 0.25) * (1.16 + uFlare * 0.35);
+            baseAlpha = 0.88;
+          } else {
+            // Ornate golden top crown & bottom rim rings
+            col = mix(uColorGold, vec3(1.0, 0.94, 0.76), aShade * 0.32) * (1.18 + uFlare * 0.32);
+            baseAlpha = 0.90;
+          }
+
+          vColor = col;
+          vAlpha = baseAlpha * twinkle * introDim;
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          float sizeScale = aSize * mix(0.75, 1.0, p) * (0.9 + 0.16 * twinkle);
+          gl_PointSize = clamp(sizeScale * uPixelRatio * (18.0 / max(-mvPosition.z, 1.0)), 1.4, 46.0);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `;
+
+      const LANTERN_FRAGMENT_SHADER = /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+
+          // Soft radial falloff preventing additive blowout
+          float falloff = pow(1.0 - d, 2.2) * 0.50;
+          vec3 col = mix(vColor, vec3(1.0, 0.92, 0.72), falloff * 0.14);
+          gl_FragColor = vec4(col, falloff * vAlpha);
+        }
+      `;
+
+      // Volumetric Molten-Gold "福" Character Core inside the lantern
+      const FU_VERTEX_SHADER = /* glsl */ `
+        attribute vec3 aStartPos;
+        attribute float aIsBorder;
+        attribute float aSize;
+        attribute float aPhase;
+
+        uniform float uTime;
+        uniform float uAssemble;
+        uniform float uSpinAngle;
+        uniform float uPixelRatio;
+        uniform float uFlare;
+        uniform vec3 uFuCore;
+        uniform vec3 uFuHighlight;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        float easeOutCubic(float t) {
+          return 1.0 - pow(1.0 - t, 3.0);
+        }
+
+        void main() {
+          float delay = 0.18 + fract(aPhase * 2.37) * 0.24;
+          float localP = clamp((uAssemble - delay) / (1.0 - delay + 0.001), 0.0, 1.0);
+          float p = easeOutCubic(localP);
+
+          // Gentle counter-rotation inside the heart of the lantern
+          vec3 localTarget = position;
+          float centerY = 0.30;
+          vec3 rel = localTarget - vec3(0.0, centerY, 0.0);
+          float rc = cos(uSpinAngle);
+          float rs = sin(uSpinAngle);
+          rel.xz = mat2(rc, -rs, rs, rc) * rel.xz;
+          rel.y += sin(uTime * 1.15 + aPhase * 0.3) * 0.015;
+          vec3 rotatedTarget = rel + vec3(0.0, centerY, 0.0);
+
+          vec3 startPos = aStartPos;
+          float sa = uTime * 0.22 + aPhase * 0.3;
+          startPos.xz = mat2(cos(sa), -sin(sa), sin(sa), cos(sa)) * startPos.xz;
+
+          vec3 pos = mix(startPos, rotatedTarget, p);
+          float vortex = (1.0 - p) * 5.8 * smoothstep(0.0, 0.1, localP);
+          pos.xz = mat2(cos(vortex), -sin(vortex), sin(vortex), cos(vortex)) * pos.xz;
+
+          float shimmer = 0.84 + 0.16 * sin(uTime * 3.4 + aPhase * 6.2831);
+          float coreGlow = 0.94 + uFlare * 0.18;
+
+          vColor = mix(uFuCore, uFuHighlight, (aIsBorder > 0.5 ? 0.12 : 0.38) * shimmer) * coreGlow;
+          vAlpha = mix(0.14, aIsBorder > 0.5 ? 0.24 : 0.44, p) * shimmer;
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          float sizeScale = aSize * mix(0.75, 1.0, p);
+          gl_PointSize = clamp(sizeScale * uPixelRatio * (18.0 / max(-mvPosition.z, 1.0)), 1.3, 18.0);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `;
+
+      const FU_FRAGMENT_SHADER = /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+
+          // Fine crisp molten-gold sand falloff — keeps calligraphic strokes legible without whiteout
+          float falloff = pow(1.0 - d, 2.6) * 0.31;
+          gl_FragColor = vec4(vColor, falloff * vAlpha);
+        }
+      `;
+
+      // Swaying Golden Silk Tassel Particles (流苏, y in [-1.9, -3.6])
+      const TASSEL_VERTEX_SHADER = /* glsl */ `
+        attribute vec3 aStartPos;
+        attribute float aT;
+        attribute float aIsKnot;
+        attribute float aSize;
+        attribute float aPhase;
+
+        uniform float uTime;
+        uniform float uAssemble;
+        uniform float uPixelRatio;
+        uniform vec3 uColorGold;
+        uniform vec3 uColorPrimary;
+        uniform vec3 uColorAccent;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        float easeOutCubic(float t) {
+          return 1.0 - pow(1.0 - t, 3.0);
+        }
+
+        void main() {
+          float delay = 0.25 + aT * 0.25;
+          float localP = clamp((uAssemble - delay) / (1.0 - delay + 0.001), 0.0, 1.0);
+          float p = easeOutCubic(localP);
+
+          vec3 target = position;
+          // Smooth wind-sway animation below y = -1.9
+          float swayFactor = pow(clamp(aT, 0.0, 1.0), 1.65);
+          float breezeX = sin(uTime * 1.55 - aT * 2.6 + aPhase * 0.35) * 0.28
+                        + sin(uTime * 0.72 + aT * 1.2) * 0.12;
+          float breezeZ = cos(uTime * 1.28 - aT * 2.2 + aPhase * 0.4) * 0.18;
+          target.x += breezeX * swayFactor;
+          target.z += breezeZ * swayFactor;
+          target.y += sin(uTime * 0.95) * 0.035;
+
+          vec3 pos = mix(aStartPos, target, p);
+          float swirl = (1.0 - p) * 3.8 * smoothstep(0.0, 0.1, localP);
+          pos.xz = mat2(cos(swirl), -sin(swirl), sin(swirl), cos(swirl)) * pos.xz;
+
+          float silkShimmer = 0.78 + 0.22 * sin(uTime * 3.2 - aT * 7.0 + aPhase * 4.0);
+          if (aIsKnot > 0.5) {
+            vColor = mix(uColorPrimary, uColorGold, 0.48) * 1.08;
+            vAlpha = p * 0.92 * silkShimmer;
+          } else {
+            vColor = mix(uColorGold, uColorAccent, aT * 0.55) * 1.06;
+            vAlpha = p * mix(0.92, 0.62, aT) * silkShimmer;
+          }
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = clamp(aSize * uPixelRatio * (18.0 / max(-mvPosition.z, 1.0)), 1.4, 34.0);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `;
+
+      const TASSEL_FRAGMENT_SHADER = /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          if (vAlpha <= 0.01) discard;
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          float falloff = pow(1.0 - d, 2.2) * 0.50;
+          gl_FragColor = vec4(vColor, falloff * vAlpha);
+        }
+      `;
+
+      // Twin Auspicious Golden Cloud / Spiral Ribbons (祥云瑞气金带)
+      const RIBBON_VERTEX_SHADER = /* glsl */ `
+        attribute float aT;
+        attribute float aStrand;
+        attribute float aOffset;
+        attribute float aSize;
+
+        uniform float uTime;
+        uniform float uAssemble;
+        uniform float uPixelRatio;
+        uniform vec3 uRibbonA;
+        uniform vec3 uRibbonB;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float flowT = fract(aT + uTime * 0.05);
+          float reveal = smoothstep(0.24, 0.96, uAssemble);
+
+          float y = mix(-3.25, 3.15, flowT);
+          // Graceful curved envelope hugging outside the palace lantern
+          float lanternEnv = 2.85 + 0.58 * sin(flowT * 3.14159265);
+          float cloudScroll = sin(flowT * 18.8495 + uTime * 1.4 + aStrand * 1.57) * 0.22;
+          float angle = flowT * 16.5 + aStrand * 3.14159265 - uTime * 0.34;
+          float r = lanternEnv + cloudScroll + aOffset * 0.18;
+
+          vec3 targetPos = vec3(cos(angle) * r, y + aOffset * 0.11 + cloudScroll * 0.35, sin(angle) * r);
+          vec3 scatteredPos = vec3(cos(angle * 0.5) * (r + 5.2), y * 1.35, sin(angle * 0.5) * (r + 5.2));
+          vec3 pos = mix(scatteredPos, targetPos, reveal);
+
+          float edgeFade = smoothstep(0.0, 0.09, flowT) * smoothstep(1.0, 0.91, flowT);
+          float shimmer = 0.72 + 0.28 * sin(uTime * 4.8 + flowT * 36.0 + aStrand * 3.0);
+
+          vColor = mix(uRibbonA, uRibbonB, aStrand * 0.55 + flowT * 0.35);
+          vAlpha = reveal * edgeFade * shimmer * 0.84;
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = clamp(aSize * uPixelRatio * (18.0 / max(-mvPosition.z, 1.0)), 1.5, 40.0);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `;
+
+      const RIBBON_FRAGMENT_SHADER = /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          if (vAlpha <= 0.01) discard;
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          float falloff = pow(1.0 - d, 2.2) * 0.50;
+          vec3 col = mix(vColor, vec3(1.0, 0.96, 0.84), falloff * 0.36);
+          gl_FragColor = vec4(col, falloff * vAlpha);
+        }
+      `;
+
+      // Base Treasure-Ripple Gold Rings at y = -3.65
+      const RING_VERTEX_SHADER = /* glsl */ `
+        attribute float aRadius;
+        attribute float aAngle;
+        attribute float aSize;
+
+        uniform float uTime;
+        uniform float uAssemble;
+        uniform float uPixelRatio;
+        uniform vec3 uRingColor;
+        uniform vec3 uGoldColor;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float reveal = smoothstep(0.08, 0.74, uAssemble);
+          float rot = aAngle + uTime * (0.26 / max(aRadius * 0.45, 0.5));
+          float ripple = sin(aRadius * 4.4 - uTime * 2.15) * 0.075;
+          float r = aRadius * mix(1.85, 1.0, reveal);
+
+          vec3 pos = vec3(cos(rot) * r, -3.65 + ripple, sin(rot) * r);
+
+          float ringWave = 0.55 + 0.45 * sin(aRadius * 5.2 - uTime * 2.1);
+          vColor = mix(uRingColor, uGoldColor, smoothstep(0.55, 3.6, aRadius) * 0.55 + ringWave * 0.3);
+          vAlpha = reveal * (1.0 - smoothstep(3.15, 4.45, aRadius)) * (0.38 + 0.54 * ringWave);
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = clamp(aSize * uPixelRatio * (18.0 / max(-mvPosition.z, 1.0)), 1.4, 28.0);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `;
+
+      const RING_FRAGMENT_SHADER = /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          if (vAlpha <= 0.01) discard;
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          float falloff = pow(1.0 - d, 2.2) * 0.50;
+          gl_FragColor = vec4(vColor, falloff * vAlpha);
+        }
+      `;
+
+      // Ascending Warm Mini Sky-Lantern Sparks & Distant Stars
+      const SPARKS_UP_VERTEX_SHADER = /* glsl */ `
+        attribute float aSize;
+        attribute float aSpeed;
+        attribute float aPhase;
+
+        uniform float uTime;
+        uniform float uPixelRatio;
+        uniform vec3 uWarmA;
+        uniform vec3 uWarmB;
+
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          vec3 pos = position;
+          if (aSpeed > 0.001) {
+            float spanY = 18.0;
+            pos.y = mod(pos.y + uTime * aSpeed + 9.0, spanY) - 9.0;
+            pos.x += sin(uTime * 0.42 + aPhase) * 0.58;
+            pos.z += cos(uTime * 0.36 + aPhase * 1.3) * 0.58;
+          }
+
+          float flicker = 0.58 + 0.42 * sin(uTime * 2.6 + aPhase * 5.0);
+          vColor = mix(uWarmA, uWarmB, fract(aPhase * 2.71));
+          vAlpha = flicker * (aSpeed > 0.001 ? 0.78 : 0.52);
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = clamp(aSize * uPixelRatio * (18.0 / max(-mvPosition.z, 1.0)), 1.4, 28.0);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `;
+
+      const SPARKS_UP_FRAGMENT_SHADER = /* glsl */ `
+        varying vec3 vColor;
+        varying float vAlpha;
+
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          float falloff = pow(1.0 - d, 2.2) * 0.50;
+          gl_FragColor = vec4(vColor, falloff * vAlpha);
+        }
+      `;
+
+      // Subtle warm golden radial halo behind the "福" core
+      const HALO_VERTEX_SHADER = /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `;
+
+      const HALO_FRAGMENT_SHADER = /* glsl */ `
+        uniform vec3 uCoreColor;
+        uniform vec3 uGlowColor;
+        uniform float uIntensity;
+        uniform float uTime;
+        varying vec2 vUv;
+
+        void main() {
+          vec2 p = vUv * 2.0 - 1.0;
+          float r = length(p);
+          if (r > 1.0) discard;
+
+          // Subtle outer crimson-amber lantern warmth with zero white center so "福" stays crisp
+          float ringGlow = exp(-r * 2.4) * smoothstep(0.08, 0.48, r);
+          float pulse = 0.92 + 0.08 * sin(uTime * 2.2);
+          float light = ringGlow * 0.09 * pulse * uIntensity;
+          gl_FragColor = vec4(uGlowColor * light, clamp(light, 0.0, 0.08));
+        }
+      `;
+
+      // =========================================
+      // 5. Offscreen 2D Canvas Sampler for Volumetric 3D "福" Core
+      // =========================================
+      function sampleFuCharacterParticles(totalCount = 4200) {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        ctx.clearRect(0, 0, size, size);
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        // Crisp bold calligraphic fill (no strokeText) to preserve open negative space between strokes
+        ctx.font =
+          'bold 172px "STKaiti", "Kaiti SC", "KaiTi", "Songti SC", "PingFang SC", "Microsoft YaHei", serif';
+
+        ctx.fillText('福', size * 0.5, size * 0.52);
+
+        const imgData = ctx.getImageData(0, 0, size, size).data;
+        const alphaGrid = new Uint8Array(size * size);
+        const candidates = [];
+
+        for (let y = 0; y < size; y += 1) {
+          for (let x = 0; x < size; x += 1) {
+            const a = imgData[(y * size + x) * 4 + 3];
+            alphaGrid[y * size + x] = a;
+            if (a > 150) {
+              candidates.push({ x, y });
+            }
+          }
+        }
+
+        // Fisher-Yates shuffle for even, clump-free stroke coverage
+        for (let i = candidates.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = candidates[i];
+          candidates[i] = candidates[j];
+          candidates[j] = tmp;
+        }
+
+        const positions = new Float32Array(totalCount * 3);
+        const startPositions = new Float32Array(totalCount * 3);
+        const isBorder = new Float32Array(totalCount);
+        const sizes = new Float32Array(totalCount);
+        const phases = new Float32Array(totalCount);
+
+        const centerY = 0.3;
+        const halfSpan = 0.96; // Ink covers ~0.77 -> max corner radius ~1.09 < 1.25
+        const glyphCount = Math.floor(totalCount * 0.96);
+
+        for (let i = 0; i < totalCount; i += 1) {
+          const i3 = i * 3;
+          let tx;
+          let ty;
+          let tz;
+          let borderFlag = 0.0;
+
+          if (i < glyphCount && candidates.length > 0) {
+            const pt = candidates[i % candidates.length];
+            let solidNeighbors = 0;
+            const step = 2;
+            if (pt.x >= step && alphaGrid[pt.y * size + (pt.x - step)] > 150) solidNeighbors += 1;
+            if (pt.x + step < size && alphaGrid[pt.y * size + (pt.x + step)] > 150) solidNeighbors += 1;
+            if (pt.y >= step && alphaGrid[(pt.y - step) * size + pt.x] > 150) solidNeighbors += 1;
+            if (pt.y + step < size && alphaGrid[(pt.y + step) * size + pt.x] > 150) solidNeighbors += 1;
+            const interior = solidNeighbors * 0.25;
+
+            const nx = (pt.x / size) * 2 - 1;
+            const ny = 1 - (pt.y / size) * 2;
+            tx = nx * halfSpan + (Math.random() - 0.5) * 0.008;
+            ty = centerY + ny * halfSpan + (Math.random() - 0.5) * 0.008;
+            // Tight 3D relief extrusion (±0.08 max) so strokes stay razor-sharp while rotating
+            const halfDepth = 0.035 + interior * 0.045;
+            tz = (Math.random() * 2 - 1) * halfDepth;
+            sizes[i] = 1.25 + Math.random() * 0.65;
+          } else {
+            // Subtle diamond-tilted golden 斗方 aura rim around the "福" character (radius ~1.19 < 1.25)
+            borderFlag = 1.0;
+            const edge = Math.floor(Math.random() * 4);
+            const u = Math.random() * 2 - 1;
+            const s = 0.84;
+            let dx;
+            let dy;
+            if (edge === 0) {
+              dx = u * s;
+              dy = s;
+            } else if (edge === 1) {
+              dx = s;
+              dy = u * s;
+            } else if (edge === 2) {
+              dx = u * s;
+              dy = -s;
+            } else {
+              dx = -s;
+              dy = u * s;
+            }
+            const c45 = Math.SQRT1_2;
+            tx = (dx - dy) * c45 + (Math.random() - 0.5) * 0.02;
+            ty = centerY + (dx + dy) * c45 + (Math.random() - 0.5) * 0.02;
+            tz = (Math.random() - 0.5) * 0.06;
+            sizes[i] = 1.1 + Math.random() * 0.5;
+          }
+
+          positions[i3] = tx;
+          positions[i3 + 1] = ty;
+          positions[i3 + 2] = tz;
+
+          // Scattered golden stardust start positions for opening ceremony
+          const sr = 4.2 + Math.random() * 9.5;
+          const sa = Math.random() * Math.PI * 2;
+          startPositions[i3] = Math.cos(sa) * sr;
+          startPositions[i3 + 1] = (Math.random() - 0.5) * 8.5;
+          startPositions[i3 + 2] = Math.sin(sa) * sr;
+
+          isBorder[i] = borderFlag;
+          phases[i] = Math.random() * Math.PI * 2;
+        }
+
+        return { positions, startPositions, isBorder, sizes, phases };
+      }
+
+      // =========================================
+      // 6. Main 3D Palace Lantern Scene Controller
+      // =========================================
+      class PalaceLanternScene {
+        constructor(container, initialThemeIndex = 0) {
+          this.container = container;
+          this.isMobile = window.innerWidth < 768;
+          this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+          this.assembleValue = 0;
+          this.assembleElapsed = 0;
+          this.fuSpinAngle = 0;
+          this.isAssembling = false;
+          this.assemblyFinished = false;
+          this.cardExpanded = false;
+          this.lanternFlareBoost = 0;
+
+          this.currentThemeIndex = initialThemeIndex;
+          this.targetPalette = PALETTES[initialThemeIndex] || PALETTES[0];
+          this.liveColors = this._createColorSet(this.targetPalette);
+
+          // Three.js Core
+          this.scene = new THREE.Scene();
+          this.camera = new THREE.PerspectiveCamera(
+            46,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            160
+          );
+
+          this.renderer = new THREE.WebGLRenderer({
+            antialias: false,
+            powerPreference: 'high-performance',
+            alpha: false
+          });
+          this.renderer.setSize(window.innerWidth, window.innerHeight);
+          this.renderer.setPixelRatio(this.pixelRatio);
+          this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          this.renderer.toneMappingExposure = 1.04;
+          this.container.appendChild(this.renderer.domElement);
+
+          // Post-Processing: UnrealBloomPass tuned so crimson & molten gold stay rich and never blow out
+          this.composer = new EffectComposer(this.renderer);
+          this.composer.addPass(new RenderPass(this.scene, this.camera));
+          this.bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(window.innerWidth, window.innerHeight),
+            0.85,
+            0.52,
+            0.25
+          );
+          this.composer.addPass(this.bloomPass);
+          this.composer.addPass(new OutputPass());
+
+          // OrbitControls
+          this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+          this.controls.enableDamping = true;
+          this.controls.dampingFactor = 0.055;
+          this.controls.enablePan = false;
+          this.controls.minDistance = 6.2;
+          this.controls.maxDistance = 21.0;
+          this.controls.minPolarAngle = Math.PI * 0.22;
+          this.controls.maxPolarAngle = Math.PI * 0.64;
+          this.controls.autoRotate = false;
+          this.controls.autoRotateSpeed = 0.68;
+
+          this._setInitialCameraPosition();
+
+          // Raycasting helpers
+          this.raycaster = new THREE.Raycaster();
+          this.ndc = new THREE.Vector2();
+          this.rayPlane = new THREE.Plane();
+          this.rayIntersect = new THREE.Vector3();
+          this.cameraDir = new THREE.Vector3();
+
+          // Build all 3D Eastern Guochao particle layers
+          this._buildSkyDome();
+          this._buildBackgroundStars();
+          this._buildPalaceLantern();
+          this._buildFuCharacterCore();
+          this._buildCoreHalo();
+          this._buildSilkTassel();
+          this._buildCloudRibbons();
+          this._buildBaseRings();
+          this._buildAscendingSparks();
+
+          this.fx = new FestiveFireworksAndTrail(this.scene, this.targetPalette.fireworks);
+
+          this.clock = new THREE.Clock();
+          this._onResize = this._handleResize.bind(this);
+          window.addEventListener('resize', this._onResize);
+
+          this.rafId = 0;
+          this._animate = this._loop.bind(this);
+          this._loop();
+        }
+
+        _createColorSet(p) {
+          return {
+            bgTop: new THREE.Color(p.bgTop),
+            bgBottom: new THREE.Color(p.bgBottom),
+            primary: new THREE.Color(p.primary),
+            secondary: new THREE.Color(p.secondary),
+            gold: new THREE.Color(p.gold),
+            accent: new THREE.Color(p.accent),
+            ribbonA: new THREE.Color(p.ribbonA),
+            ribbonB: new THREE.Color(p.ribbonB),
+            ring: new THREE.Color(p.ring),
+            fuCore: new THREE.Color(p.fuCore),
+            fuHighlight: new THREE.Color(p.fuHighlight)
+          };
+        }
+
+        _getIdealFraming() {
+          const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+          const isPortrait = aspect < 0.85;
+          if (isPortrait) {
+            return {
+              distance: Math.min(16.6, Math.max(13.2, 10.8 / Math.max(aspect, 0.45))),
+              targetY: this.cardExpanded ? -1.05 : -0.15
+            };
+          }
+          return {
+            distance: 11.8,
+            targetY: this.cardExpanded ? -0.52 : -0.05
+          };
+        }
+
+        _setInitialCameraPosition() {
+          const { distance } = this._getIdealFraming();
+          this.camera.position.set(0, 1.15, distance + 3.2);
+          this.controls.target.set(0, -0.05, 0);
+          this.controls.update();
+        }
+
+        _buildSkyDome() {
+          const skyGeo = new THREE.SphereGeometry(75, 24, 16);
+          this.skyMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uBgTop: { value: this.liveColors.bgTop.clone() },
+              uBgBottom: { value: this.liveColors.bgBottom.clone() },
+              uGlowColor: { value: this.liveColors.primary.clone() },
+              uTime: { value: 0 }
+            },
+            vertexShader: SKY_VERTEX_SHADER,
+            fragmentShader: SKY_FRAGMENT_SHADER,
+            side: THREE.BackSide,
+            depthWrite: false
+          });
+          this.skyMesh = new THREE.Mesh(skyGeo, this.skyMaterial);
+          this.scene.add(this.skyMesh);
+        }
+
+        _buildBackgroundStars() {
+          const count = 700;
+          const positions = new Float32Array(count * 3);
+          const sizes = new Float32Array(count);
+          const phases = new Float32Array(count);
+
+          for (let i = 0; i < count; i += 1) {
+            const r = 25 + Math.random() * 40;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+            positions[i * 3 + 1] = r * Math.cos(phi);
+            positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+            sizes[i] = 1.6 + Math.random() * 3.0;
+            phases[i] = Math.random() * Math.PI * 2;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+          geo.setAttribute('aSpeed', new THREE.BufferAttribute(new Float32Array(count), 1));
+          geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+          this.bgStarsMat = new THREE.ShaderMaterial({
+            uniforms: {
+              uTime: { value: 0 },
+              uPixelRatio: { value: this.pixelRatio },
+              uWarmA: { value: this.liveColors.gold.clone() },
+              uWarmB: { value: this.liveColors.accent.clone() }
+            },
+            vertexShader: SPARKS_UP_VERTEX_SHADER,
+            fragmentShader: SPARKS_UP_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.bgStars = new THREE.Points(geo, this.bgStarsMat);
+          this.scene.add(this.bgStars);
+        }
+
+        // Classical rounded palace lantern silhouette radius for v in [0, 1] (y in [-1.8, +2.4])
+        _lanternRadiusAt(v, theta) {
+          const sinV = Math.sin(v * Math.PI);
+          const baseR = 0.92 + 1.43 * Math.pow(Math.max(0, sinV), 0.72);
+          // 8 classical palace ribs gently sculpted around circumference
+          const ribMod = 1.0 + 0.042 * Math.cos(theta * 8.0);
+          return baseR * ribMod;
+        }
+
+        _buildPalaceLantern() {
+          const count = this.isMobile ? 13600 : 15600;
+          const bodyCount = Math.floor(count * 0.62);
+          const ribCount = Math.floor(count * 0.18);
+          const crownRimCount = count - bodyCount - ribCount;
+
+          const targetPositions = new Float32Array(count * 3);
+          const startPositions = new Float32Array(count * 3);
+          const heightRatio = new Float32Array(count);
+          const partType = new Float32Array(count);
+          const shade = new Float32Array(count);
+          const sizes = new Float32Array(count);
+          const phases = new Float32Array(count);
+
+          const yMin = -1.8;
+          const ySpan = 4.2; // y in [-1.8, +2.4]
+
+          const assignScatteredStart = (i3) => {
+            const sRadius = 5.4 + Math.random() * 11.2;
+            const sAngle = Math.random() * Math.PI * 2;
+            const sElev = (Math.random() - 0.5) * 9.6;
+            startPositions[i3] = Math.cos(sAngle) * sRadius;
+            startPositions[i3 + 1] = sElev;
+            startPositions[i3 + 2] = Math.sin(sAngle) * sRadius;
+          };
+
+          // 1. Translucent Glazed Crimson Lantern Body Shell
+          for (let i = 0; i < bodyCount; i += 1) {
+            const i3 = i * 3;
+            const v = 0.025 + Math.random() * 0.95;
+            const theta = Math.random() * Math.PI * 2;
+            const rSurface = this._lanternRadiusAt(v, theta);
+            const r = rSurface * (0.965 + Math.random() * 0.04);
+            const y = yMin + v * ySpan;
+
+            targetPositions[i3] = Math.cos(theta) * r;
+            targetPositions[i3 + 1] = y + (Math.random() - 0.5) * 0.05;
+            targetPositions[i3 + 2] = Math.sin(theta) * r;
+
+            assignScatteredStart(i3);
+            heightRatio[i] = v;
+            partType[i] = 0.0;
+            // Subtle silk cloud brocade shading variation
+            const brocade = 0.5 + 0.5 * Math.sin(theta * 8.0) * Math.sin(v * Math.PI * 5.0);
+            shade[i] = brocade;
+            sizes[i] = 1.65 + Math.random() * 2.2;
+            phases[i] = Math.random() * Math.PI * 2;
+          }
+
+          // 2. 8 Glowing Golden Meridian Ribs
+          for (let j = 0; j < ribCount; j += 1) {
+            const i = bodyCount + j;
+            const i3 = i * 3;
+            const ribIdx = j % 8;
+            const v = Math.random();
+            const baseTheta = (ribIdx * Math.PI) / 4;
+            const theta = baseTheta + (Math.random() - 0.5) * 0.032;
+            const r = this._lanternRadiusAt(v, baseTheta) * (1.022 + (Math.random() - 0.5) * 0.022);
+            const y = yMin + v * ySpan;
+
+            targetPositions[i3] = Math.cos(theta) * r;
+            targetPositions[i3 + 1] = y;
+            targetPositions[i3 + 2] = Math.sin(theta) * r;
+
+            assignScatteredStart(i3);
+            heightRatio[i] = v;
+            partType[i] = 1.0;
+            shade[i] = Math.abs(Math.sin(v * Math.PI));
+            sizes[i] = 2.4 + Math.random() * 2.6;
+            phases[i] = Math.random() * Math.PI * 2;
+          }
+
+          // 3. Ornate Golden Top Crown & Bottom Rim Rings
+          for (let k = 0; k < crownRimCount; k += 1) {
+            const i = bodyCount + ribCount + k;
+            const i3 = i * 3;
+            const u = k / crownRimCount;
+
+            let tx;
+            let ty;
+            let tz;
+            let hRatio;
+
+            if (u < 0.42) {
+              // Top ornate golden collar & upturned imperial eaves (y in [2.36, 2.76])
+              const theta = Math.random() * Math.PI * 2;
+              const tier = Math.random();
+              const eaveWave = 0.08 * Math.pow(Math.abs(Math.cos(theta * 4.0)), 1.6);
+              const r = 0.94 + tier * 0.34 + eaveWave * 0.85;
+              const y = 2.38 + tier * 0.24 + eaveWave * 1.45;
+              tx = Math.cos(theta) * r;
+              ty = y;
+              tz = Math.sin(theta) * r;
+              hRatio = 0.98;
+            } else if (u < 0.56) {
+              // Top lotus finial dome & golden hanging loop (y in [2.62, 3.16])
+              const t = Math.random();
+              if (t < 0.6) {
+                const theta = Math.random() * Math.PI * 2;
+                const domeV = Math.random();
+                const r = (1.0 - domeV) * 0.72 + 0.08;
+                tx = Math.cos(theta) * r;
+                ty = 2.6 + domeV * 0.28;
+                tz = Math.sin(theta) * r;
+              } else {
+                // Hanging golden ring loop at apex
+                const a = Math.random() * Math.PI * 2;
+                const loopR = 0.17 + (Math.random() - 0.5) * 0.03;
+                tx = Math.cos(a) * loopR;
+                ty = 3.0 + Math.sin(a) * loopR;
+                tz = (Math.random() - 0.5) * 0.06;
+              }
+              hRatio = 1.0;
+            } else {
+              // Ornate double-tiered golden bottom rim & fretwork collar (y in [-1.92, -1.72])
+              const theta = Math.random() * Math.PI * 2;
+              const tier = Math.random();
+              const scallop = 0.06 * Math.cos(theta * 8.0);
+              const r = 0.86 + tier * 0.32 + scallop;
+              const y = -1.74 - tier * 0.16 - Math.abs(scallop) * 0.7;
+              tx = Math.cos(theta) * r;
+              ty = y;
+              tz = Math.sin(theta) * r;
+              hRatio = 0.02;
+            }
+
+            targetPositions[i3] = tx;
+            targetPositions[i3 + 1] = ty;
+            targetPositions[i3 + 2] = tz;
+
+            assignScatteredStart(i3);
+            heightRatio[i] = hRatio;
+            partType[i] = 2.0;
+            shade[i] = Math.random();
+            sizes[i] = 2.2 + Math.random() * 2.5;
+            phases[i] = Math.random() * Math.PI * 2;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(targetPositions, 3));
+          geo.setAttribute('aStartPos', new THREE.BufferAttribute(startPositions, 3));
+          geo.setAttribute('aHeightRatio', new THREE.BufferAttribute(heightRatio, 1));
+          geo.setAttribute('aPartType', new THREE.BufferAttribute(partType, 1));
+          geo.setAttribute('aShade', new THREE.BufferAttribute(shade, 1));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+          geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+          this.lanternMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uTime: { value: 0 },
+              uAssemble: { value: 0 },
+              uPixelRatio: { value: this.pixelRatio },
+              uFlare: { value: 0 },
+              uColorPrimary: { value: this.liveColors.primary.clone() },
+              uColorSecondary: { value: this.liveColors.secondary.clone() },
+              uColorGold: { value: this.liveColors.gold.clone() },
+              uColorAccent: { value: this.liveColors.accent.clone() }
+            },
+            vertexShader: LANTERN_VERTEX_SHADER,
+            fragmentShader: LANTERN_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.lanternPoints = new THREE.Points(geo, this.lanternMaterial);
+          this.lanternPoints.frustumCulled = false;
+          this.scene.add(this.lanternPoints);
+        }
+
+        _buildFuCharacterCore() {
+          const sampled = sampleFuCharacterParticles(4200);
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(sampled.positions, 3));
+          geo.setAttribute('aStartPos', new THREE.BufferAttribute(sampled.startPositions, 3));
+          geo.setAttribute('aIsBorder', new THREE.BufferAttribute(sampled.isBorder, 1));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(sampled.sizes, 1));
+          geo.setAttribute('aPhase', new THREE.BufferAttribute(sampled.phases, 1));
+
+          this.fuMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uTime: { value: 0 },
+              uAssemble: { value: 0 },
+              uSpinAngle: { value: 0 },
+              uPixelRatio: { value: this.pixelRatio },
+              uFlare: { value: 0 },
+              uFuCore: { value: this.liveColors.fuCore.clone() },
+              uFuHighlight: { value: this.liveColors.fuHighlight.clone() }
+            },
+            vertexShader: FU_VERTEX_SHADER,
+            fragmentShader: FU_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.fuPoints = new THREE.Points(geo, this.fuMaterial);
+          this.fuPoints.frustumCulled = false;
+          this.scene.add(this.fuPoints);
+        }
+
+        _buildCoreHalo() {
+          const haloGeo = new THREE.PlaneGeometry(4.4, 4.4);
+          this.haloMat = new THREE.ShaderMaterial({
+            uniforms: {
+              uCoreColor: { value: this.liveColors.fuHighlight.clone() },
+              uGlowColor: { value: this.liveColors.primary.clone() },
+              uIntensity: { value: 0 },
+              uTime: { value: 0 }
+            },
+            vertexShader: HALO_VERTEX_SHADER,
+            fragmentShader: HALO_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+          this.haloMesh = new THREE.Mesh(haloGeo, this.haloMat);
+          this.haloMesh.position.set(0, 0.3, 0);
+          this.scene.add(this.haloMesh);
+        }
+
+        _buildSilkTassel() {
+          const count = 2200;
+          const positions = new Float32Array(count * 3);
+          const startPositions = new Float32Array(count * 3);
+          const aT = new Float32Array(count);
+          const aIsKnot = new Float32Array(count);
+          const aSize = new Float32Array(count);
+          const aPhase = new Float32Array(count);
+
+          const knotCount = 460;
+          const strandTotal = 28;
+
+          for (let i = 0; i < count; i += 1) {
+            const i3 = i * 3;
+            let tx;
+            let ty;
+            let tz;
+            let tNorm;
+            let knotFlag = 0.0;
+
+            if (i < knotCount) {
+              // Chinese decorative knot & golden bead collar at y in [-1.90, -2.22]
+              knotFlag = 1.0;
+              const u = Math.random();
+              const theta = Math.random() * Math.PI * 2;
+              const beadR = 0.14 + 0.12 * Math.sin(u * Math.PI);
+              tx = Math.cos(theta) * beadR;
+              ty = -1.9 - u * 0.32;
+              tz = Math.sin(theta) * beadR;
+              tNorm = u * 0.18;
+              aSize[i] = 2.4 + Math.random() * 2.2;
+            } else {
+              // Graceful cascading golden silk strands (y in [-2.20, -3.60])
+              const strandIdx = i % strandTotal;
+              const sAngle = (strandIdx / strandTotal) * Math.PI * 2;
+              const u = Math.random();
+              const flareR = 0.12 + u * 0.24 + (Math.random() - 0.5) * 0.06;
+              tx = Math.cos(sAngle) * flareR;
+              ty = -2.2 - u * 1.4;
+              tz = Math.sin(sAngle) * flareR;
+              tNorm = 0.18 + u * 0.82;
+              aSize[i] = 1.7 + Math.random() * 2.0;
+            }
+
+            positions[i3] = tx;
+            positions[i3 + 1] = ty;
+            positions[i3 + 2] = tz;
+
+            const sr = 4.5 + Math.random() * 8.0;
+            const sa = Math.random() * Math.PI * 2;
+            startPositions[i3] = Math.cos(sa) * sr;
+            startPositions[i3 + 1] = -3.5 + (Math.random() - 0.5) * 5.0;
+            startPositions[i3 + 2] = Math.sin(sa) * sr;
+
+            aT[i] = tNorm;
+            aIsKnot[i] = knotFlag;
+            aPhase[i] = Math.random() * Math.PI * 2;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('aStartPos', new THREE.BufferAttribute(startPositions, 3));
+          geo.setAttribute('aT', new THREE.BufferAttribute(aT, 1));
+          geo.setAttribute('aIsKnot', new THREE.BufferAttribute(aIsKnot, 1));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(aSize, 1));
+          geo.setAttribute('aPhase', new THREE.BufferAttribute(aPhase, 1));
+
+          this.tasselMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uTime: { value: 0 },
+              uAssemble: { value: 0 },
+              uPixelRatio: { value: this.pixelRatio },
+              uColorGold: { value: this.liveColors.gold.clone() },
+              uColorPrimary: { value: this.liveColors.primary.clone() },
+              uColorAccent: { value: this.liveColors.accent.clone() }
+            },
+            vertexShader: TASSEL_VERTEX_SHADER,
+            fragmentShader: TASSEL_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.tasselPoints = new THREE.Points(geo, this.tasselMaterial);
+          this.tasselPoints.frustumCulled = false;
+          this.scene.add(this.tasselPoints);
+        }
+
+        _buildCloudRibbons() {
+          const count = 3000;
+          const dummyPos = new Float32Array(count * 3);
+          const aT = new Float32Array(count);
+          const aStrand = new Float32Array(count);
+          const aOffset = new Float32Array(count);
+          const aSize = new Float32Array(count);
+
+          for (let i = 0; i < count; i += 1) {
+            aT[i] = Math.random();
+            aStrand[i] = i % 2;
+            aOffset[i] = (Math.random() - 0.5) * 2.0;
+            aSize[i] = 1.9 + Math.random() * 2.9;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(dummyPos, 3));
+          geo.setAttribute('aT', new THREE.BufferAttribute(aT, 1));
+          geo.setAttribute('aStrand', new THREE.BufferAttribute(aStrand, 1));
+          geo.setAttribute('aOffset', new THREE.BufferAttribute(aOffset, 1));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(aSize, 1));
+
+          this.ribbonMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uTime: { value: 0 },
+              uAssemble: { value: 0 },
+              uPixelRatio: { value: this.pixelRatio },
+              uRibbonA: { value: this.liveColors.ribbonA.clone() },
+              uRibbonB: { value: this.liveColors.ribbonB.clone() }
+            },
+            vertexShader: RIBBON_VERTEX_SHADER,
+            fragmentShader: RIBBON_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.ribbonPoints = new THREE.Points(geo, this.ribbonMaterial);
+          this.ribbonPoints.frustumCulled = false;
+          this.scene.add(this.ribbonPoints);
+        }
+
+        _buildBaseRings() {
+          const count = 2600;
+          const dummyPos = new Float32Array(count * 3);
+          const aRadius = new Float32Array(count);
+          const aAngle = new Float32Array(count);
+          const aSize = new Float32Array(count);
+
+          for (let i = 0; i < count; i += 1) {
+            const band = Math.floor(Math.random() * 4);
+            const bandCenter = 0.9 + band * 0.96;
+            aRadius[i] = Math.max(0.32, bandCenter + (Math.random() - 0.5) * 0.48);
+            aAngle[i] = Math.random() * Math.PI * 2;
+            aSize[i] = 1.6 + Math.random() * 2.3;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(dummyPos, 3));
+          geo.setAttribute('aRadius', new THREE.BufferAttribute(aRadius, 1));
+          geo.setAttribute('aAngle', new THREE.BufferAttribute(aAngle, 1));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(aSize, 1));
+
+          this.ringMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uTime: { value: 0 },
+              uAssemble: { value: 0 },
+              uPixelRatio: { value: this.pixelRatio },
+              uRingColor: { value: this.liveColors.ring.clone() },
+              uGoldColor: { value: this.liveColors.gold.clone() }
+            },
+            vertexShader: RING_VERTEX_SHADER,
+            fragmentShader: RING_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.ringPoints = new THREE.Points(geo, this.ringMaterial);
+          this.ringPoints.frustumCulled = false;
+          this.scene.add(this.ringPoints);
+        }
+
+        _buildAscendingSparks() {
+          const count = 1000;
+          const positions = new Float32Array(count * 3);
+          const sizes = new Float32Array(count);
+          const speeds = new Float32Array(count);
+          const phases = new Float32Array(count);
+
+          for (let i = 0; i < count; i += 1) {
+            positions[i * 3] = (Math.random() - 0.5) * 20;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+            sizes[i] = 1.8 + Math.random() * 3.1;
+            speeds[i] = 0.28 + Math.random() * 0.62;
+            phases[i] = Math.random() * Math.PI * 2;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+          geo.setAttribute('aSpeed', new THREE.BufferAttribute(speeds, 1));
+          geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+          this.sparksMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+              uTime: { value: 0 },
+              uPixelRatio: { value: this.pixelRatio },
+              uWarmA: { value: this.liveColors.gold.clone() },
+              uWarmB: { value: this.liveColors.secondary.clone() }
+            },
+            vertexShader: SPARKS_UP_VERTEX_SHADER,
+            fragmentShader: SPARKS_UP_FRAGMENT_SHADER,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+
+          this.sparksPoints = new THREE.Points(geo, this.sparksMaterial);
+          this.scene.add(this.sparksPoints);
+        }
+
+        // =========================================
+        // Public Control API
+        // =========================================
+        triggerAssembly(onComplete) {
+          this.onAssemblyComplete = onComplete;
+          this.assembleValue = 0;
+          this.assembleElapsed = 0;
+          this.fuSpinAngle = 0;
+          this.isAssembling = true;
+          this.assemblyFinished = false;
+          this.controls.autoRotate = false;
+        }
+
+        resetToIntro() {
+          this.assembleValue = 0;
+          this.assembleElapsed = 0;
+          this.fuSpinAngle = 0;
+          this.isAssembling = false;
+          this.assemblyFinished = false;
+          this.cardExpanded = false;
+          this.controls.autoRotate = false;
+          this._setInitialCameraPosition();
+        }
+
+        setTheme(index) {
+          const safeIdx = Math.max(0, Math.min(PALETTES.length - 1, index));
+          this.currentThemeIndex = safeIdx;
+          this.targetPalette = PALETTES[safeIdx];
+          this.fx.setPalette(this.targetPalette.fireworks);
+        }
+
+        setCardExpanded(expanded) {
+          this.cardExpanded = Boolean(expanded);
+        }
+
+        _clientToWorldPoint(clientX, clientY) {
+          const rect = this.renderer.domElement.getBoundingClientRect();
+          this.ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+          this.ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+          this.raycaster.setFromCamera(this.ndc, this.camera);
+
+          this.camera.getWorldDirection(this.cameraDir);
+          this.rayPlane.setFromNormalAndCoplanarPoint(this.cameraDir, new THREE.Vector3(0, 0.2, 0));
+          this.raycaster.ray.intersectPlane(this.rayPlane, this.rayIntersect);
+          return this.rayIntersect.clone();
+        }
+
+        emitTrailAtClientPoint(clientX, clientY) {
+          const pt = this._clientToWorldPoint(clientX, clientY);
+          this.fx.emitTrail(pt, 2);
+        }
+
+        spawnFireworkAtClientPoint(clientX, clientY) {
+          const pt = this._clientToWorldPoint(clientX, clientY);
+          const lanternCenter = new THREE.Vector3(0, 0.3, 0);
+          if (pt.distanceTo(lanternCenter) < 2.2) {
+            this.lanternFlareBoost = 1.0;
+            this.fx.spawnFirework(new THREE.Vector3(0, 3.25, -0.35), 1.12, true);
+          } else {
+            this.fx.spawnFirework(pt, 1.0, false);
+          }
+        }
+
+        spawnCelebrationFireworks() {
+          this.lanternFlareBoost = 1.15;
+          this.fx.spawnFirework(new THREE.Vector3(-2.6, 3.3, -1.2), 1.05, false);
+          this.fx.spawnFirework(new THREE.Vector3(2.5, 3.5, -1.0), 1.05, true);
+        }
+
+        getDomElement() {
+          return this.renderer.domElement;
+        }
+
+        _lerpThemeColors(dt) {
+          const speed = Math.min(1, dt * 4.5);
+          const t = this.targetPalette;
+
+          this.liveColors.bgTop.lerp(new THREE.Color(t.bgTop), speed);
+          this.liveColors.bgBottom.lerp(new THREE.Color(t.bgBottom), speed);
+          this.liveColors.primary.lerp(new THREE.Color(t.primary), speed);
+          this.liveColors.secondary.lerp(new THREE.Color(t.secondary), speed);
+          this.liveColors.gold.lerp(new THREE.Color(t.gold), speed);
+          this.liveColors.accent.lerp(new THREE.Color(t.accent), speed);
+          this.liveColors.ribbonA.lerp(new THREE.Color(t.ribbonA), speed);
+          this.liveColors.ribbonB.lerp(new THREE.Color(t.ribbonB), speed);
+          this.liveColors.ring.lerp(new THREE.Color(t.ring), speed);
+          this.liveColors.fuCore.lerp(new THREE.Color(t.fuCore), speed);
+          this.liveColors.fuHighlight.lerp(new THREE.Color(t.fuHighlight), speed);
+
+          this.skyMaterial.uniforms.uBgTop.value.copy(this.liveColors.bgTop);
+          this.skyMaterial.uniforms.uBgBottom.value.copy(this.liveColors.bgBottom);
+          this.skyMaterial.uniforms.uGlowColor.value.copy(this.liveColors.primary);
+
+          this.lanternMaterial.uniforms.uColorPrimary.value.copy(this.liveColors.primary);
+          this.lanternMaterial.uniforms.uColorSecondary.value.copy(this.liveColors.secondary);
+          this.lanternMaterial.uniforms.uColorGold.value.copy(this.liveColors.gold);
+          this.lanternMaterial.uniforms.uColorAccent.value.copy(this.liveColors.accent);
+
+          this.fuMaterial.uniforms.uFuCore.value.copy(this.liveColors.fuCore);
+          this.fuMaterial.uniforms.uFuHighlight.value.copy(this.liveColors.fuHighlight);
+
+          this.haloMat.uniforms.uCoreColor.value.copy(this.liveColors.fuHighlight);
+          this.haloMat.uniforms.uGlowColor.value.copy(this.liveColors.primary);
+
+          this.tasselMaterial.uniforms.uColorGold.value.copy(this.liveColors.gold);
+          this.tasselMaterial.uniforms.uColorPrimary.value.copy(this.liveColors.primary);
+          this.tasselMaterial.uniforms.uColorAccent.value.copy(this.liveColors.accent);
+
+          this.ribbonMaterial.uniforms.uRibbonA.value.copy(this.liveColors.ribbonA);
+          this.ribbonMaterial.uniforms.uRibbonB.value.copy(this.liveColors.ribbonB);
+
+          this.ringMaterial.uniforms.uRingColor.value.copy(this.liveColors.ring);
+          this.ringMaterial.uniforms.uGoldColor.value.copy(this.liveColors.gold);
+
+          this.sparksMaterial.uniforms.uWarmA.value.copy(this.liveColors.gold);
+          this.sparksMaterial.uniforms.uWarmB.value.copy(this.liveColors.secondary);
+
+          this.bgStarsMat.uniforms.uWarmA.value.copy(this.liveColors.gold);
+          this.bgStarsMat.uniforms.uWarmB.value.copy(this.liveColors.accent);
+        }
+
+        _handleResize() {
+          const w = window.innerWidth;
+          const h = Math.max(window.innerHeight, 1);
+          this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+          this.camera.aspect = w / h;
+          this.camera.updateProjectionMatrix();
+
+          this.renderer.setSize(w, h);
+          this.renderer.setPixelRatio(this.pixelRatio);
+          this.composer.setSize(w, h);
+          this.bloomPass.resolution.set(w, h);
+
+          this.lanternMaterial.uniforms.uPixelRatio.value = this.pixelRatio;
+          this.fuMaterial.uniforms.uPixelRatio.value = this.pixelRatio;
+          this.tasselMaterial.uniforms.uPixelRatio.value = this.pixelRatio;
+          this.ribbonMaterial.uniforms.uPixelRatio.value = this.pixelRatio;
+          this.ringMaterial.uniforms.uPixelRatio.value = this.pixelRatio;
+          this.sparksMaterial.uniforms.uPixelRatio.value = this.pixelRatio;
+          this.bgStarsMat.uniforms.uPixelRatio.value = this.pixelRatio;
+          this.fx.setPixelRatio(this.pixelRatio);
+        }
+
+        _loop() {
+          this.rafId = requestAnimationFrame(this._animate);
+          const dt = Math.min(this.clock.getDelta(), 0.05);
+          const elapsed = this.clock.elapsedTime;
+
+          // Assembly progression (3.2 seconds)
+          if (this.isAssembling) {
+            this.assembleElapsed += dt;
+            const t = Math.min(1, this.assembleElapsed / 3.2);
+            this.assembleValue = t;
+
+            const { distance, targetY } = this._getIdealFraming();
+            const desiredCam = new THREE.Vector3(0, 0.55, distance);
+            this.camera.position.lerp(desiredCam, Math.min(1, dt * 1.9));
+            this.controls.target.y = THREE.MathUtils.lerp(
+              this.controls.target.y,
+              targetY,
+              Math.min(1, dt * 2.2)
+            );
+
+            if (t >= 1 && !this.assemblyFinished) {
+              this.assemblyFinished = true;
+              this.isAssembling = false;
+              this.controls.autoRotate = true;
+              this.spawnCelebrationFireworks();
+              if (typeof this.onAssemblyComplete === 'function') {
+                this.onAssemblyComplete();
+              }
+            }
+          } else if (this.assemblyFinished) {
+            this.fuSpinAngle -= dt * 0.24;
+            const { targetY } = this._getIdealFraming();
+            this.controls.target.y = THREE.MathUtils.lerp(
+              this.controls.target.y,
+              targetY,
+              Math.min(1, dt * 3.0)
+            );
+          }
+
+          this.lanternFlareBoost = Math.max(0, this.lanternFlareBoost - dt * 1.4);
+          const haloReveal = THREE.MathUtils.smoothstep(this.assembleValue, 0.45, 1.0);
+          this.haloMesh.lookAt(this.camera.position);
+          this.haloMat.uniforms.uTime.value = elapsed;
+          this.haloMat.uniforms.uIntensity.value = haloReveal * (0.85 + this.lanternFlareBoost * 0.35);
+
+          // Update shader uniforms
+          this.skyMaterial.uniforms.uTime.value = elapsed;
+
+          this.lanternMaterial.uniforms.uTime.value = elapsed;
+          this.lanternMaterial.uniforms.uAssemble.value = this.assembleValue;
+          this.lanternMaterial.uniforms.uFlare.value = this.lanternFlareBoost;
+
+          this.fuMaterial.uniforms.uTime.value = elapsed;
+          this.fuMaterial.uniforms.uAssemble.value = this.assembleValue;
+          this.fuMaterial.uniforms.uSpinAngle.value = this.fuSpinAngle;
+          this.fuMaterial.uniforms.uFlare.value = this.lanternFlareBoost;
+
+          this.tasselMaterial.uniforms.uTime.value = elapsed;
+          this.tasselMaterial.uniforms.uAssemble.value = this.assembleValue;
+
+          this.ribbonMaterial.uniforms.uTime.value = elapsed;
+          this.ribbonMaterial.uniforms.uAssemble.value = this.assembleValue;
+
+          this.ringMaterial.uniforms.uTime.value = elapsed;
+          this.ringMaterial.uniforms.uAssemble.value = this.assembleValue;
+
+          this.sparksMaterial.uniforms.uTime.value = elapsed;
+          this.bgStarsMat.uniforms.uTime.value = elapsed;
+
+          this._lerpThemeColors(dt);
+          this.fx.update(dt, elapsed);
+          this.controls.update();
+          this.composer.render();
+        }
+
+        dispose() {
+          cancelAnimationFrame(this.rafId);
+          window.removeEventListener('resize', this._onResize);
+          this.controls.dispose();
+          this.fx.dispose();
+          this.renderer.dispose();
+        }
+      }
+
+      // =========================================
+      // 7. DOM Wiring, Opening Ceremony & Creator Modal
+      // =========================================
+      const canvasContainer = document.getElementById('canvas-container');
+      const introOverlay = document.getElementById('intro-overlay');
+      const introToEl = document.getElementById('intro-to');
+      const hudTop = document.getElementById('hud-top');
+      const headlineMainEl = document.getElementById('headline-main');
+      const headlineSubEl = document.getElementById('headline-sub');
+      const btnAudio = document.getElementById('btn-audio');
+      const btnCreate = document.getElementById('btn-create');
+
+      const blessingWrapper = document.getElementById('blessing-wrapper');
+      const btnToggleCard = document.getElementById('btn-toggle-card');
+      const toggleCardLabel = document.getElementById('toggle-card-label');
+      const cardToEl = document.getElementById('card-to');
+      const cardMsgEl = document.getElementById('card-msg');
+      const cardFromEl = document.getElementById('card-from');
+      const cardHintEl = document.getElementById('card-hint');
+
+      const creatorModal = document.getElementById('creator-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+      const creatorForm = document.getElementById('creator-form');
+      const themePickerEl = document.getElementById('theme-picker');
+      const titleModePickerEl = document.getElementById('title-mode-picker');
+      const inputTo = document.getElementById('input-to');
+      const inputFrom = document.getElementById('input-from');
+      const inputMsg = document.getElementById('input-msg');
+      const btnRandomMsg = document.getElementById('btn-random-msg');
+      const btnPreviewCard = document.getElementById('btn-preview-card');
+      const shareLinkBox = document.getElementById('share-link-box');
+      const shareLinkInput = document.getElementById('share-link-input');
+      const btnSelectLink = document.getElementById('btn-select-link');
+      const toastEl = document.getElementById('toast');
+
+      let cardState = decodeCardState(window.location.search);
+      let draftTheme = cardState.theme;
+      let draftTitleMode = cardState.titleMode;
+      let templateCursor = 0;
+
+      let hasStarted = false;
+      let isCardVisible = false;
+      let isCardCollapsed = false;
+      let hudTimerId = null;
+      let cardTimerId = null;
+      let toastTimerId = null;
+
+      const audio = new GuzhengJadeAudio();
+      const lanternScene = new PalaceLanternScene(canvasContainer, cardState.theme);
+
+      function applyThemeCss(themeIndex) {
+        const palette = PALETTES[themeIndex] || PALETTES[0];
+        const root = document.documentElement;
+        root.style.setProperty('--accent', palette.cssAccent);
+        root.style.setProperty('--accent-soft', palette.cssAccentSoft);
+        root.style.setProperty('--accent-glow', palette.cssGlow);
+        root.style.setProperty('--glass-bg', palette.cssGlassBg);
+        root.style.setProperty('--glass-bg-strong', palette.cssGlassStrong);
+        root.style.setProperty('--glass-border', palette.cssGlassBorder);
+        root.style.setProperty('--btn-grad-start', palette.btnGrad[0]);
+        root.style.setProperty('--btn-grad-mid', palette.btnGrad[1]);
+        root.style.setProperty('--btn-grad-end', palette.btnGrad[2]);
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', palette.bgTop);
+      }
+
+      function renderCardContent(state, animateLines = true) {
+        const headline = HEADLINES[state.titleMode] || HEADLINES[0];
+
+        introToEl.textContent = state.to;
+        headlineMainEl.textContent = headline.main;
+        headlineSubEl.textContent = headline.sub;
+        cardToEl.textContent = state.to;
+        cardFromEl.textContent = state.from;
+
+        // XSS-safe line-by-line staggered rendering via textContent only
+        cardMsgEl.textContent = '';
+        const lines = state.msg.split('\n');
+        lines.forEach((line, idx) => {
+          const p = document.createElement('p');
+          p.className = 'msg-line';
+          p.textContent = line || '\u00A0';
+          if (animateLines) {
+            p.style.animationDelay = `${idx * 240}ms`;
+          } else {
+            p.style.animation = 'none';
+            p.style.opacity = '1';
+            p.style.transform = 'none';
+          }
+          cardMsgEl.appendChild(p);
+        });
+
+        applyThemeCss(state.theme);
+        lanternScene.setTheme(state.theme);
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        if (toastTimerId) clearTimeout(toastTimerId);
+        toastTimerId = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      function setCardCollapsed(collapsed) {
+        isCardCollapsed = collapsed;
+        blessingWrapper.classList.toggle('is-collapsed', collapsed);
+        btnToggleCard.setAttribute('aria-expanded', String(!collapsed));
+        toggleCardLabel.textContent = collapsed ? '🧧 展开新春祝福' : '收起信笺';
+        lanternScene.setCardExpanded(isCardVisible && !collapsed);
+      }
+
+      function clearCeremonyTimers() {
+        if (hudTimerId) {
+          clearTimeout(hudTimerId);
+          hudTimerId = null;
+        }
+        if (cardTimerId) {
+          clearTimeout(cardTimerId);
+          cardTimerId = null;
+        }
+      }
+
+      function startCeremony() {
+        if (hasStarted) return;
+        hasStarted = true;
+        clearCeremonyTimers();
+
+        // Synchronous Web Audio unlock inside user tap gesture
+        audio.unlockAndPlay();
+        audio.playIgniteGlissando();
+
+        introOverlay.classList.add('is-leaving');
+
+        hudTimerId = setTimeout(() => {
+          hudTop.classList.remove('is-hidden');
+        }, 2400);
+
+        // 3.2s vortex particle assembly; 2.0s after assembly finishes raise blessing card
+        lanternScene.triggerAssembly(() => {
+          cardTimerId = setTimeout(() => {
+            isCardVisible = true;
+            renderCardContent(cardState, true);
+            blessingWrapper.classList.remove('is-hidden');
+            setCardCollapsed(false);
+          }, 2000);
+        });
+      }
+
+      function replayIntroWithState(nextState) {
+        clearCeremonyTimers();
+        cardState = normalizeState(nextState);
+        hasStarted = false;
+        isCardVisible = false;
+        isCardCollapsed = false;
+
+        renderCardContent(cardState, false);
+        lanternScene.resetToIntro();
+
+        hudTop.classList.add('is-hidden');
+        blessingWrapper.classList.add('is-hidden');
+        blessingWrapper.classList.remove('is-collapsed');
+        introOverlay.classList.remove('is-leaving');
+      }
+
+      introOverlay.addEventListener('click', startCeremony);
+      introOverlay.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          startCeremony();
+        }
+      });
+
+      btnAudio.addEventListener('click', () => {
+        const muted = audio.toggleMute();
+        btnAudio.classList.toggle('is-muted', muted);
+        showToast(muted ? '已静音 🔇' : '新春古筝已开启 🎵');
+      });
+
+      btnToggleCard.addEventListener('click', () => {
+        setCardCollapsed(!isCardCollapsed);
+      });
+
+      // Canvas Interactions: Tap Sky for Peony/Ring Fireworks + Fingertip Golden Trail
+      const canvasEl = lanternScene.getDomElement();
+      let pointerDownX = 0;
+      let pointerDownY = 0;
+      let pointerDownTime = 0;
+      let isPointerDown = false;
+      let lastTrailTime = 0;
+
+      canvasEl.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        pointerDownX = e.clientX;
+        pointerDownY = e.clientY;
+        pointerDownTime = performance.now();
+      });
+
+      canvasEl.addEventListener('pointermove', (e) => {
+        if (!hasStarted) return;
+        const now = performance.now();
+        if ((isPointerDown || e.pointerType === 'mouse') && now - lastTrailTime > 24) {
+          lastTrailTime = now;
+          lanternScene.emitTrailAtClientPoint(e.clientX, e.clientY);
+        }
+      });
+
+      canvasEl.addEventListener('pointerup', (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        if (!hasStarted) return;
+
+        const dist = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
+        const duration = performance.now() - pointerDownTime;
+        if (dist < 8 && duration < 300) {
+          lanternScene.spawnFireworkAtClientPoint(e.clientX, e.clientY);
+          audio.playFireworkChime();
+          cardHintEl.classList.add('is-faded');
+        }
+      });
+
+      canvasEl.addEventListener('pointercancel', () => {
+        isPointerDown = false;
+      });
+
+      // Creator Modal Controls
+      function buildCreatorControls() {
+        themePickerEl.textContent = '';
+        PALETTES.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'theme-chip';
+          btn.dataset.theme = String(idx);
+
+          const swatch = document.createElement('span');
+          swatch.className = 'theme-swatch';
+          swatch.style.background = p.swatch;
+
+          const label = document.createElement('span');
+          label.textContent = p.name;
+
+          btn.appendChild(swatch);
+          btn.appendChild(label);
+          btn.addEventListener('click', () => {
+            draftTheme = idx;
+            syncPickerStates();
+            applyThemeCss(draftTheme);
+            lanternScene.setTheme(draftTheme);
+          });
+          themePickerEl.appendChild(btn);
+        });
+
+        titleModePickerEl.textContent = '';
+        HEADLINES.forEach((h, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'segment-chip';
+          btn.dataset.titleMode = String(idx);
+          btn.textContent = h.label;
+          btn.addEventListener('click', () => {
+            draftTitleMode = idx;
+            syncPickerStates();
+            const chosen = HEADLINES[draftTitleMode];
+            headlineMainEl.textContent = chosen.main;
+            headlineSubEl.textContent = chosen.sub;
+          });
+          titleModePickerEl.appendChild(btn);
+        });
+      }
+
+      function syncPickerStates() {
+        themePickerEl.querySelectorAll('.theme-chip').forEach((el) => {
+          el.classList.toggle('is-active', Number(el.dataset.theme) === draftTheme);
+        });
+        titleModePickerEl.querySelectorAll('.segment-chip').forEach((el) => {
+          el.classList.toggle('is-active', Number(el.dataset.titleMode) === draftTitleMode);
+        });
+      }
+
+      function openCreatorModal() {
+        draftTheme = cardState.theme;
+        draftTitleMode = cardState.titleMode;
+        inputTo.value = cardState.to;
+        inputFrom.value = cardState.from;
+        inputMsg.value = cardState.msg;
+        shareLinkBox.classList.add('is-hidden');
+        syncPickerStates();
+
+        creatorModal.classList.add('is-open');
+        creatorModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeCreatorModal(revertUnsaved = true) {
+        creatorModal.classList.remove('is-open');
+        creatorModal.setAttribute('aria-hidden', 'true');
+        if (revertUnsaved) {
+          renderCardContent(cardState, false);
+        }
+      }
+
+      function readDraftState() {
+        return normalizeState({
+          to: inputTo.value,
+          msg: inputMsg.value,
+          from: inputFrom.value,
+          theme: draftTheme,
+          titleMode: draftTitleMode
+        });
+      }
+
+      async function copyTextWithFallback(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            // Fallback below
+          }
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      btnCreate.addEventListener('click', openCreatorModal);
+      btnCloseModal.addEventListener('click', () => closeCreatorModal(true));
+      modalBackdrop.addEventListener('click', () => closeCreatorModal(true));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && creatorModal.classList.contains('is-open')) {
+          closeCreatorModal(true);
+        }
+      });
+
+      btnRandomMsg.addEventListener('click', () => {
+        const list = TEMPLATES[draftTitleMode] || TEMPLATES[0];
+        templateCursor = (templateCursor + 1) % list.length;
+        inputMsg.value = list[templateCursor];
+        showToast('已切换一条新春灵感祝福 🏮');
+      });
+
+      btnPreviewCard.addEventListener('click', () => {
+        const nextState = readDraftState();
+        const shareUrl = buildShareUrl(nextState, window.location.href);
+        window.history.replaceState(null, '', shareUrl);
+        closeCreatorModal(false);
+        replayIntroWithState(nextState);
+        showToast('已切换为收件人视角，轻触屏幕体验点灯仪式 🏮');
+      });
+
+      creatorForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nextState = readDraftState();
+        cardState = nextState;
+        renderCardContent(cardState, false);
+
+        const shareUrl = buildShareUrl(cardState, window.location.href);
+        window.history.replaceState(null, '', shareUrl);
+
+        shareLinkInput.value = shareUrl;
+        shareLinkBox.classList.remove('is-hidden');
+
+        const copied = await copyTextWithFallback(shareUrl);
+        if (copied) {
+          showToast('专属拜年链接已复制！快去微信粘贴发给亲友吧 🧧');
+        } else {
+          shareLinkInput.focus();
+          shareLinkInput.select();
+          showToast('链接已生成，请长按上方输入框复制 🧧');
+        }
+      });
+
+      btnSelectLink.addEventListener('click', async () => {
+        const url = shareLinkInput.value;
+        if (!url) return;
+        const copied = await copyTextWithFallback(url);
+        shareLinkInput.focus();
+        shareLinkInput.select();
+        showToast(copied ? '已再次复制到剪贴板 🧧' : '已选中链接，请手动复制');
+      });
+
+      // Initial Bootstrap
+      buildCreatorControls();
+      renderCardContent(cardState, false);
+    </script>
+  </body>
+</html>
