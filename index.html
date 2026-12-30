@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#060312" />
+    <meta
+      name="description"
+      content="点亮一棵为你汇聚的 3D 梦幻星尘圣诞树，祝你圣诞快乐，2027 万事胜意。"
+    />
+    <title>✨ 送你一棵梦幻星尘圣诞树 · 双旦快乐</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23ffe6a3'/%3E%3Cstop offset='55%25' stop-color='%23ff6eb4'/%3E%3Cstop offset='100%25' stop-color='%230c0520'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080418'/%3E%3Cpath d='M32 8 L36.5 22 L51 22 L39.2 30.5 L43.6 45 L32 36.2 L20.4 45 L24.8 30.5 L13 22 L27.5 22 Z' fill='url(%23g)'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/main-Cb9c7s-3.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/OutputPass-wnCqMKgY.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-B94AA9gf.css">
+  </head>
+  <body>
+    <!-- Fullscreen 3D WebGL Canvas -->
+    <div id="canvas-container" aria-hidden="true"></div>
+
+    <!-- Opening Ceremony Overlay -->
+    <section
+      id="intro-overlay"
+      class="intro-overlay"
+      role="button"
+      tabindex="0"
+      aria-label="轻触点亮专属星尘圣诞树"
+    >
+      <div class="intro-content">
+        <div class="intro-emblem" aria-hidden="true">
+          <div class="emblem-ring emblem-ring-outer"></div>
+          <div class="emblem-ring emblem-ring-inner"></div>
+          <div class="emblem-core">
+            <svg viewBox="0 0 48 48" width="28" height="28" fill="none">
+              <path
+                d="M24 3L27.9 17.5L42.5 21.5L27.9 25.5L24 40L20.1 25.5L5.5 21.5L20.1 17.5L24 3Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <p class="intro-eyebrow">STARLIGHT GREETING</p>
+        <h1 class="intro-recipient">
+          <span class="intro-to-label">To ·</span>
+          <span id="intro-to">闪闪发光的你</span>
+        </h1>
+        <p class="intro-subtext">有一棵由万千星尘汇聚的圣诞树正等待为你点亮</p>
+
+        <div class="intro-cta">
+          <span class="cta-dot" aria-hidden="true"></span>
+          <span>轻触屏幕 · 点亮圣诞树</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top HUD: Holiday Headline & Controls -->
+    <header id="hud-top" class="hud-top is-hidden">
+      <div class="hud-spacer" aria-hidden="true"></div>
+
+      <div id="holiday-headline" class="holiday-headline">
+        <h2 id="headline-main" class="headline-main">Merry Christmas</h2>
+        <p id="headline-sub" class="headline-sub">&amp; HAPPY NEW YEAR 2027</p>
+      </div>
+
+      <div class="hud-actions">
+        <button
+          id="btn-audio"
+          type="button"
+          class="glass-icon-btn"
+          aria-label="切换背景音乐"
+          title="切换背景音乐"
+        >
+          <span class="audio-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <svg
+            class="audio-muted-icon"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button
+          id="btn-create"
+          type="button"
+          class="glass-pill-btn"
+          aria-label="制作同款专属贺卡"
+        >
+          <span aria-hidden="true">✨</span>
+          <span>制作同款</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bottom Frosted-Glass Greeting Card -->
+    <section id="blessing-wrapper" class="blessing-wrapper is-hidden" aria-live="polite">
+      <button
+        id="btn-toggle-card"
+        type="button"
+        class="card-toggle-pill"
+        aria-expanded="true"
+      >
+        <span id="toggle-card-label">收起信笺</span>
+        <span class="toggle-chevron" aria-hidden="true">⌄</span>
+      </button>
+
+      <article id="blessing-card" class="blessing-card">
+        <div class="card-header">
+          <span class="card-to-prefix">To ·</span>
+          <span id="card-to" class="card-to-name">闪闪发光的你</span>
+        </div>
+
+        <div id="card-msg" class="card-msg"></div>
+
+        <div class="card-footer">
+          <span id="card-hint" class="card-hint">滑动旋转 · 轻触夜空绽放烟花</span>
+          <div class="card-from-wrap">
+            <span class="card-from-dash" aria-hidden="true">—</span>
+            <span id="card-from" class="card-from-name">惦记你的朋友</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Creator Modal (制作同款) -->
+    <div
+      id="creator-modal"
+      class="creator-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="creator-title"
+      aria-hidden="true"
+    >
+      <div id="modal-backdrop" class="modal-backdrop"></div>
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <h3 id="creator-title" class="modal-title">✨ 定制你的专属星尘贺卡</h3>
+            <p class="modal-subtitle">填好称呼与祝福，生成链接直接发给朋友</p>
+          </div>
+          <button
+            id="btn-close-modal"
+            type="button"
+            class="modal-close-btn"
+            aria-label="关闭定制面板"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="creator-form" class="creator-form" novalidate>
+          <div class="form-group">
+            <label class="form-label">星尘圣诞树配色</label>
+            <div id="theme-picker" class="theme-picker" role="radiogroup" aria-label="树体配色"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">节日主标题</label>
+            <div id="title-mode-picker" class="segmented-picker" role="radiogroup" aria-label="节日主标题"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-to" class="form-label">收件人称呼</label>
+              <input
+                id="input-to"
+                type="text"
+                maxlength="24"
+                class="form-input"
+                placeholder="例如：亲爱的小明 / 闪闪发光的你"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="input-from" class="form-label">你的署名</label>
+              <input
+                id="input-from"
+                type="text"
+                maxlength="24"
+                class="form-input"
+                placeholder="例如：惦记你的阿泽"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-msg" class="form-label">专属祝福语</label>
+              <button id="btn-random-msg" type="button" class="template-btn">
+                🎲 换一句灵感文案
+              </button>
+            </div>
+            <textarea
+              id="input-msg"
+              rows="4"
+              maxlength="220"
+              class="form-textarea"
+              placeholder="写下想对朋友说的话（支持换行）"
+            ></textarea>
+          </div>
+
+          <div id="share-link-box" class="share-link-box is-hidden">
+            <label for="share-link-input" class="share-link-label">
+              专属链接已生成（可直接复制发送至微信）
+            </label>
+            <div class="share-link-row">
+              <input
+                id="share-link-input"
+                type="text"
+                class="share-link-input"
+                readonly
+                aria-label="已生成的专属分享链接"
+              />
+              <button id="btn-select-link" type="button" class="share-mini-btn">复制</button>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="btn-preview-card" type="button" class="btn-secondary">
+              预览开场效果
+            </button>
+            <button id="btn-copy-link" type="submit" class="btn-primary">
+              ✨ 生成并复制专属链接
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </body>
+</html>
